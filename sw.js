@@ -2,7 +2,7 @@
 // 설교 기록과 PDF는 이 파일과 상관없이 쓰시는 기기 안(저장소 sermon-record)에 따로 저장됩니다.
 // 앱을 고쳐서 다시 올릴 때는 아래 VERSION도 하나 올려서(v1 → v2) 함께 올리세요.
 // 그러면 모든 기기에 '새 버전이 준비되었습니다' 알림이 뜹니다.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const PREFIX = 'record-';
 const APP = PREFIX + 'app-' + VERSION, FONTS = PREFIX + 'fonts';
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'privacy.html',

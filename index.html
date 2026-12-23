@@ -369,6 +369,7 @@ dialog::backdrop{background:rgba(23,3,7,.76)}
 .plinks{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:0}
 .plinks a{display:inline-flex;align-items:center;min-height:44px}
 .plinks a,.plinks button{color:inherit}
+.foot-policy{justify-content:center;margin-top:16px;font-size:14px}
 
 @media(max-width:980px){
  .book{grid-template-columns:minmax(0,1fr);padding-top:0}
@@ -549,7 +550,7 @@ dialog::backdrop{background:rgba(23,3,7,.76)}
      <p class="muted">쓰다가 막히는 점, 고쳤으면 하는 점은 아래 메일이나 카카오톡, 게시판에 남겨 주세요.</p>
      <div class="credit" id="credit-info" translate="no">
       <div class="devrow"><div class="dev"><span class="seal"><span>프로그램</span><span>수정 문의</span></span><span class="who"><span class="dnm">총신신대원 황성민 전도사</span><a href="mailto:8282911a@naver.com?subject=%5B%EC%84%A4%EA%B5%90%20%EA%B8%B0%EB%A1%9D%EB%B6%80%5D%20%EB%AC%B8%EC%9D%98" data-mail>8282911a@naver.com</a><button type="button" class="kk" data-kakao>카카오톡 친구 추가</button></span></div><a class="bdq" href="https://sam8282911-ai.github.io/board/?app=record#qna" data-board target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v8a2.5 2.5 0 0 1-2.5 2.5h-7L7 21v-3.5H5A2.5 2.5 0 0 1 2.5 15V7A2.5 2.5 0 0 1 5 4.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg>질문·후기 게시판</a></div>
-      <p class="copy">이 프로그램의 저작권은 개발자에게 있습니다. 허락 없이 복제·수정·재배포하거나 개발자 표시를 지우거나 바꿀 수 없습니다. <span class="sign">© 2026.12.22. 황성민.</span> <span class="ver">버전 v3</span></p>
+      <p class="copy">이 프로그램의 저작권은 개발자에게 있습니다. 허락 없이 복제·수정·재배포하거나 개발자 표시를 지우거나 바꿀 수 없습니다. <span class="sign">© 2026.12.22. 황성민.</span> <span class="ver">버전 v4</span></p>
      </div>
     </div>
    </article>
@@ -582,8 +583,9 @@ dialog::backdrop{background:rgba(23,3,7,.76)}
  <p class="fn">황성민</p>
  <div class="credit" id="credit-main" translate="no">
   <div class="devrow"><div class="dev"><span class="seal"><span>프로그램</span><span>수정 문의</span></span><span class="who"><span class="dnm">총신신대원 황성민 전도사</span><a href="mailto:8282911a@naver.com?subject=%5B%EC%84%A4%EA%B5%90%20%EA%B8%B0%EB%A1%9D%EB%B6%80%5D%20%EB%AC%B8%EC%9D%98" data-mail>8282911a@naver.com</a><button type="button" class="kk" data-kakao>카카오톡 친구 추가</button></span></div><a class="bdq" href="https://sam8282911-ai.github.io/board/?app=record#qna" data-board target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v8a2.5 2.5 0 0 1-2.5 2.5h-7L7 21v-3.5H5A2.5 2.5 0 0 1 2.5 15V7A2.5 2.5 0 0 1 5 4.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg>질문·후기 게시판</a></div>
-  <p class="copy">이 프로그램의 저작권은 개발자에게 있습니다. 허락 없이 복제·수정·재배포하거나 개발자 표시를 지우거나 바꿀 수 없습니다. <span class="sign">© 2026.12.22. 황성민.</span> <span class="ver">버전 v3</span></p>
+  <p class="copy">이 프로그램의 저작권은 개발자에게 있습니다. 허락 없이 복제·수정·재배포하거나 개발자 표시를 지우거나 바꿀 수 없습니다. <span class="sign">© 2026.12.22. 황성민.</span> <span class="ver">버전 v4</span></p>
  </div>
+ <p class="plinks foot-policy"><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a></p>
 </footer>
 
 <dialog id="rd" aria-labelledby="rdT"><div class="sheet"><button type="button" class="icon plain x" data-close aria-label="닫기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="rdIn"></div></div></dialog>
@@ -2049,8 +2051,8 @@ function bind(){
    on the 문의 page is only looked at while that page is open. Stopping never writes or deletes any saved data.
    The 질문·후기 게시판 button beside each plate counts as part of the plate. */
 const CREDIT={seal:['프로그램','수정 문의'],name:'총신신대원 황성민 전도사',mail:'8282911a@naver.com',kakao:'카카오톡 친구 추가',kid:'8282911a',board:'질문·후기 게시판',
- copy:'이 프로그램의 저작권은 개발자에게 있습니다. 허락 없이 복제·수정·재배포하거나 개발자 표시를 지우거나 바꿀 수 없습니다. © 2026.12.22. 황성민. 버전 v3',
- sign:'© 2026.12.22. 황성민.',ver:'버전 v3'};
+ copy:'이 프로그램의 저작권은 개발자에게 있습니다. 허락 없이 복제·수정·재배포하거나 개발자 표시를 지우거나 바꿀 수 없습니다. © 2026.12.22. 황성민. 버전 v4',
+ sign:'© 2026.12.22. 황성민.',ver:'버전 v4'};
 CREDIT.href=`mailto:${CREDIT.mail}?subject=${encodeURIComponent('[설교 기록부] 문의')}`;
 const PLATES=[['credit-main','footer.foot'],['credit-info','#v-contact']];
 const squash=v=>String(v||'').replace(/\s+/g,''),tx=e=>e?e.textContent.replace(/\s+/g,' ').trim():null;
