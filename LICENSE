@@ -1,0 +1,27 @@
+설교 기록부
+Copyright (c) 2026 황성민 (총신신대원 전도사). All rights reserved.
+
+이 저장소에 있는 파일(프로그램 코드, 화면에 나오는 글, 그림)의 저작권은 황성민에게 있습니다.
+다만 lib 폴더의 공개 부품은 각 부품의 저작권자에게 있고, 그 폴더에 있는 사용 조건을 따릅니다.
+  - PDF.js: Apache License 2.0 (lib/LICENSE-pdfjs.txt)
+  - JSZip: MIT License (lib/LICENSE-jszip.txt)
+
+누구나 정식 주소 https://sam8282911-ai.github.io/record/ 에서 앱을 열거나 설치해
+자기 설교를 기록하는 데 무료로 쓸 수 있습니다.
+앱에서 받은 서버용 파일(sermon-backup.php)은 자기 기록을 백업하려고 자기 서버에 올려 쓸 수 있습니다.
+
+저작권자의 글로 된 허락 없이는 다음 일을 할 수 없습니다.
+  - 이 프로그램 전체나 일부를 복제하거나, 다른 주소·서버·앱 장터에 올리는 일
+  - 고치거나 번역하거나, 다른 프로그램에 넣거나, 이 프로그램을 바탕으로 새 프로그램을 만드는 일
+  - 개발자 표시나 저작권 표시를 지우거나, 가리거나, 바꾸는 일
+  - 자기가 만든 것처럼 내세우거나, 팔거나, 돈을 받고 제공하는 일
+
+GitHub 이용약관에 따라 GitHub 안에서 이 저장소를 보거나 포크(fork)할 수는 있지만,
+그것이 위의 일을 허락한다는 뜻은 아닙니다.
+
+허락 문의: 8282911a@naver.com
+
+---
+All rights reserved. You may use or install the app from the official address above free of charge
+to keep your own sermon records. Copying, redistributing, modifying, or removing the author credit
+requires the copyright holder's written permission. The libraries in lib/ keep their own licenses.
