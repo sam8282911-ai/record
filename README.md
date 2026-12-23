@@ -29,19 +29,24 @@
 ## 새 버전 올리는 법 (관리자용)
 
 1. 고친 파일(대개 `index.html`)을 올립니다.
-2. `sw.js` 위쪽의 `VERSION`을 하나 올려서(예: `v1` → `v2`) 함께 올립니다. 그래야 모든 기기에 새 버전 알림이 뜹니다.
+2. `sw.js` 위쪽의 `VERSION`을 하나 올려서(예: `v2` → `v3`) 함께 올립니다. 그래야 모든 기기에 새 버전 알림이 뜹니다.
+3. `index.html`에 있는 「버전 v2」 글자 네 곳도 같은 번호로 바꿉니다. 일부만 바꾸면 개발자 표시가 달라진 것으로 보고 앱이 멈춥니다.
 
-### 구글 드라이브 백업 켜기 (한 번만)
+### 구글 드라이브 백업 (2026-12-24에 켬)
 
-`index.html` 위쪽의 `google-client-id`에 구글 클라이언트 ID를 넣으면 켜집니다. 비어 있으면 앱에 「준비 중」이 나옵니다. [Google Cloud](https://console.cloud.google.com/)에서 이렇게 만듭니다.
+`index.html` 위쪽의 `google-client-id`에 구글 클라이언트 ID가 들어 있으면 켜지고, 비우면 앱에 「준비 중」이 나옵니다. [Google Cloud](https://console.cloud.google.com/)에는 아래처럼 등록했습니다. 다시 만들 때도 같은 차례로 하면 됩니다.
 
 1. 프로젝트를 만들고 「Google Drive API」를 사용으로 바꿉니다.
-2. 「OAuth 동의 화면」(Google 인증 플랫폼)에서 앱 이름을 「설교 기록부」로, 대상을 「외부」로 하고, 「앱 게시」를 눌러 「프로덕션」으로 바꿉니다.
-3. 「데이터 액세스」에 범위 `https://www.googleapis.com/auth/drive.file` 하나만 넣습니다.
-4. 「클라이언트」에서 「웹 애플리케이션」을 만들고 아래 주소를 넣습니다.
-   - 승인된 자바스크립트 원본: `https://sam8282911-ai.github.io`
+2. 「Google 인증 플랫폼」의 「브랜딩」에 앱 이름 「설교 기록부」와 아래 주소를 넣습니다. 로고를 올리면 구글 심사를 받아야 하므로 넣지 않습니다.
+   - 애플리케이션 홈페이지: `https://sam8282911-ai.github.io/record/`
+   - 개인정보처리방침 링크: `https://sam8282911-ai.github.io/record/privacy.html`
+   - 승인된 도메인: `sam8282911-ai.github.io`
+3. 「대상」을 「외부」로 하고, 「앱 게시」를 눌러 「프로덕션」으로 바꿉니다.
+4. 「데이터 액세스」에 범위 `https://www.googleapis.com/auth/drive.file` 하나만 넣습니다.
+5. 「클라이언트」에서 「웹 애플리케이션」을 만들고 아래 주소를 넣습니다.
+   - 승인된 JavaScript 원본: `https://sam8282911-ai.github.io`
    - 승인된 리디렉션 URI: `https://sam8282911-ai.github.io/record/`
-5. 나온 클라이언트 ID(`…apps.googleusercontent.com`)를 `index.html`에 넣고 `sw.js`의 `VERSION`을 올려 함께 올립니다. 클라이언트 ID는 공개되어도 되는 값입니다. 「클라이언트 보안 비밀번호」는 쓰지 않으니 어디에도 올리지 마세요.
+6. 나온 클라이언트 ID(`…apps.googleusercontent.com`)를 `index.html`에 넣고, 위의 「새 버전 올리는 법」대로 올립니다. 클라이언트 ID는 공개되어도 되는 값입니다. 「클라이언트 보안 비밀번호」는 쓰지 않으니 어디에도 올리지 마세요.
 
 ## 함께 쓰는 공개 부품
 
