@@ -2,10 +2,12 @@
 // 설교 기록과 PDF는 이 파일과 상관없이 쓰시는 기기 안(저장소 sermon-record)에 따로 저장됩니다.
 // 앱을 고쳐서 다시 올릴 때는 아래 VERSION도 하나 올려서(v1 → v2) 함께 올리세요.
 // 그러면 모든 기기에 '새 버전이 준비되었습니다' 알림이 뜹니다.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const PREFIX = 'record-';
 const APP = PREFIX + 'app-' + VERSION, FONTS = PREFIX + 'fonts';
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'privacy.html',
+  // 화면을 이루는 그림
+  ...'linen light frame paper leather patch ribbon ribbon-end seal cross bible'.split(' ').map(n => 'img/' + n + '.webp'),
   'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'lib/jszip.min.js', 'server/sermon-backup.php.txt',
   // 오래된 한글 PDF를 읽는 표
   ...'Adobe-Korea1-0 Adobe-Korea1-1 Adobe-Korea1-2 Adobe-Korea1-UCS2 KSC-EUC-H KSC-EUC-V KSC-H KSC-Johab-H KSC-Johab-V KSC-V KSCms-UHC-H KSCms-UHC-HW-H KSCms-UHC-HW-V KSCms-UHC-V KSCpc-EUC-H KSCpc-EUC-V UniKS-UCS2-H UniKS-UCS2-V UniKS-UTF16-H UniKS-UTF16-V UniKS-UTF32-H UniKS-UTF32-V UniKS-UTF8-H UniKS-UTF8-V'.split(' ').map(n => 'lib/cmaps/' + n + '.bcmap')];
@@ -40,6 +42,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   if (url.origin === self.location.origin) {
     if (!url.href.startsWith(self.registration.scope)) return;
+    // 앱을 멈추고 여는 스위치(status.json)는 기기에 남겨 두지 않고 늘 서버의 것을 봅니다.
+    if (/\/status\.json$/.test(url.pathname)) return;
     e.respondWith((async () => {
       const c = await caches.open(APP), home = req.mode === 'navigate' && !/\/privacy\.html$/.test(url.pathname);
       const hit = await c.match(home ? './' : req, { ignoreSearch: true });

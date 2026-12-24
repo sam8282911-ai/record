@@ -5,27 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>개인정보 처리방침 · 설교 기록부</title>
 <meta name="description" content="설교 기록부의 개인정보 처리방침입니다. 앱은 개인정보를 모으지 않습니다. 설교 기록과 원고는 쓰시는 기기와, 직접 연결하신 백업 자리에만 저장됩니다.">
-<meta name="theme-color" content="#2a070c">
+<meta name="theme-color" content="#d8ccb7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#231b15" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-/* 이 쪽은 다른 곳에서 아무것도 받지 않습니다(글꼴도 기기에 있는 것을 씁니다). 색은 앱과 같습니다. */
+/* 이 쪽은 다른 곳에서 아무것도 받지 않습니다(글꼴도 기기에 있는 것을 씁니다). 색과 바탕 그림은 앱과 같습니다. */
 :root{
   color-scheme:light;
-  --bg:#f3ead4; --paper:#fffbf2; --ink:#2a1b10; --soft:#6c5843; --line:#dccaa0;
-  --mark:#8a1c30; --markbg:#f4e4c4;
+  --bg:#e4dac6; --paper:#fbf5e6; --ink:#2b211a; --soft:#6b5747; --line:#dccfb4;
+  --mark:#8a1c30; --markbg:#f7e6c3;
+  --cloth:url(img/linen.webp); --sheet:url(img/paper.webp);
   --sans:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
   color-scheme:dark;
-  --bg:#1a130d; --paper:#241d16; --ink:#f0e5cc; --soft:#bfae8f; --line:#4b3e2d;
-  --mark:#f08391; --markbg:#38261c;
+  --bg:#231b15; --paper:#2f2721; --ink:#f3e8d2; --soft:#cbb898; --line:#4b3e30;
+  --mark:#f79aa5; --markbg:#40301f;
+  --cloth:none; --sheet:none;
 }}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 var(--sans);-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:var(--cloth) 0 0/512px var(--bg);color:var(--ink);font:17px/1.75 var(--sans);-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
 .wrap{max-width:780px;margin:0 auto;padding:20px 16px 40px}
 .home{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:18px}
-.home img{width:46px;height:46px;flex:none}
+.home img{width:46px;height:46px;flex:none;border-radius:11px;box-shadow:0 2px 6px rgba(50,30,12,.35)}
 h1{font-size:30px;line-height:1.3;margin:22px 0 2px}
 .date{margin:0 0 14px;color:var(--soft);font-size:15px}
 .lead{margin:0 0 6px;font-size:20px;font-weight:700;color:var(--mark)}
@@ -35,10 +38,10 @@ li{margin:5px 0}
 li::marker{color:var(--mark)}
 a{color:var(--mark);text-underline-offset:3px}
 h2{font-size:20px;line-height:1.4;margin:4px 0 6px}
-.sum{background:var(--markbg);border-radius:14px;padding:14px 18px;margin:18px 0}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
+.sum{background:var(--markbg);border-radius:6px;box-shadow:0 8px 18px -12px rgba(50,30,12,.6);padding:14px 18px;margin:18px 0}
+.card{background:var(--sheet) 0 0/256px var(--paper);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 18px -12px rgba(50,30,12,.6);padding:16px 20px;margin:14px 0}
 footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:26px;color:var(--soft);font-size:15px}
-.open{display:inline-block;padding:10px 20px;border-radius:10px;background:var(--mark);color:var(--paper);font-weight:700;text-decoration:none}
+.open{display:inline-block;padding:10px 20px;border-radius:10px;background:url(img/leather.webp) 0 0/128px #6d1626;color:#fbe6b4;font-weight:700;text-decoration:none}
 @media (max-width:480px){body{font-size:16px} h1{font-size:26px} .card{padding:14px 16px}}
 </style>
 </head>
@@ -78,6 +81,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
       <li>쓰다가 멈춘 기록 하나와, 지운 설교(30일 동안 되살릴 수 있고 그 뒤에 지워집니다)</li>
       <li>백업 연결 정보: 구글 계정의 메일 주소(화면에 보여 드리고, 구글에 다시 로그인할 때 어느 계정인지 알리는 데에만 씁니다), 내 서버의 주소와 열쇠, 고르신 폴더, 마지막 백업 때</li>
       <li>인터넷 없이도 화면이 열리도록 한 번 받아 둔 앱 파일과 글꼴</li>
+      <li>개발자가 앱 사용을 멈췄을 때 그 안내 문구</li>
     </ul>
     <p>PDF에서 글자를 읽는 일과 Word 파일을 만드는 일은 모두 이 기기 안에서 합니다. 파일을 어디로도 보내지 않습니다.</p>
     <p>기록에는 비밀번호가 걸려 있지 않습니다. 기기를 함께 쓰는 분이 있으면 기기의 화면 잠금을 켜 두세요.</p>
@@ -100,7 +104,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
     <h2 id="h4">4. 앱이 파일을 받아 오는 곳</h2>
     <p>인터넷에서 파일을 받을 때는 받는 곳의 서버에 기기의 인터넷 주소(IP)와 브라우저 종류 같은 접속 정보가 전해집니다. 설교 기록은 전해지지 않습니다.</p>
     <ul>
-      <li><b>GitHub Pages</b>(GitHub): 앱 파일과, 앱이 쓰는 공개 부품(PDF 읽기 등)을 받습니다. GitHub은 보안을 위해 방문자의 인터넷 주소를 기록합니다.</li>
+      <li><b>GitHub Pages</b>(GitHub): 앱 파일과, 앱이 쓰는 공개 부품(PDF 읽기 등)을 받습니다. GitHub은 보안을 위해 방문자의 인터넷 주소를 기록합니다. 앱을 여실 때와 쓰시는 동안 30분마다 앱을 쓸 수 있는 때인지 적힌 작은 파일(status.json)도 여기서 받습니다.</li>
       <li><b>Google Fonts</b>(Google): 화면 글꼴을 받습니다. 한 번 받은 글꼴은 기기에 저장해 두고 씁니다.</li>
       <li><b>구글 로그인</b>(Google): 앱의 ‘백업’ 화면을 여실 때 로그인 부품을 받습니다. 구글 드라이브를 연결해 두셨으면 앱을 여실 때에도 받습니다.</li>
     </ul>
@@ -118,7 +122,12 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   </section>
 
   <section class="card" aria-labelledby="h6">
-    <h2 id="h6">6. 개인정보 보호책임자와 문의</h2>
+    <h2 id="h6">6. 앱 제공을 멈출 때</h2>
+    <p>개발자는 앱 사용을 멈출 수 있습니다. 그러면 앱에 멈춤 안내가 나오고 기록을 보거나 새로 적을 수 없습니다. 그때도 기기에 저장된 기록과 백업은 지우지 않으며, 멈춤 화면에서 기록과 PDF, Word를 파일로 모두 받으실 수 있습니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h7">
+    <h2 id="h7">7. 개인정보 보호책임자와 문의</h2>
     <ul>
       <li>개인정보 보호책임자: 황성민(총신신대원 전도사, 앱 개발자)</li>
       <li>메일: <a href="mailto:8282911a@naver.com">8282911a@naver.com</a></li>
@@ -127,11 +136,11 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
     <p>개인정보 침해 신고나 상담은 개인정보침해신고센터(국번 없이 118, <a href="https://privacy.kisa.or.kr" rel="noopener">privacy.kisa.or.kr</a>)에서도 받습니다.</p>
   </section>
 
-  <section class="card" aria-labelledby="h7">
-    <h2 id="h7">7. 방침이 바뀔 때</h2>
+  <section class="card" aria-labelledby="h8">
+    <h2 id="h8">8. 방침이 바뀔 때</h2>
     <p>이 방침을 바꾸면 이 쪽에 바뀐 내용과 시행일을 함께 알립니다.</p>
     <p>시행일: 2026년 12월 24일</p>
-    <p>바뀐 내용(12월 24일): 구글 로그인 부품을 받는 때(4번)와 구글 메일 주소를 쓰는 곳(2번)을 더 정확히 적었습니다. 앱이 하는 일은 그대로입니다.</p>
+    <p>바뀐 내용(12월 24일): 앱 제공을 멈출 때(6번)를 새로 적고, 그것을 확인하는 파일(4번)을 더했습니다. 구글 로그인 부품을 받는 때(4번)와 구글 메일 주소를 쓰는 곳(2번)을 더 정확히 적었습니다. 모으는 정보는 여전히 없습니다.</p>
   </section>
 
   <footer>
