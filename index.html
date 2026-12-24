@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- 이 앱에 들어 있는 코드만 실행됩니다. 아래 sha256은 이 파일 안 코드의 지문이라, 코드를 한 글자라도 바꾸면 브라우저가 실행하지 않습니다. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V06BwQGMaQAiwpOjiqGgwAgQzERDHq7FzloZcbxvHw8=' 'sha256-W7mXGRYBs5FF6UG6xWDjUnBXXyoiTz5nWkiJLU1pdP8=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'self' blob:; base-uri 'none'; form-action 'self'">
-<title>설교 기록부</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-V06BwQGMaQAiwpOjiqGgwAgQzERDHq7FzloZcbxvHw8=' 'sha256-cZBSQq22A/BribtPhabccn0RIg0TSb+oBmX+Zs+Bdv4=' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https:; frame-src https://accounts.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'self' blob:; base-uri 'none'; form-action 'self'">
+<title>설교기록노트</title>
 <meta name="description" content="언제 어디서 누구에게 설교했는지 달력에 기록하고, PDF 원고를 Word 문서로 바꿔 두 파일로 함께 보관하는 앱입니다. 누구나 휴대폰·태블릿·PC에 설치해 쓸 수 있습니다. 기록은 쓰시는 기기 안에 저장되고, 구글 드라이브나 내 서버, 컴퓨터 폴더, 파일로 백업합니다.">
 <link rel="canonical" href="https://sam8282911-ai.github.io/record/">
 <!-- 카카오톡 등으로 주소를 보낼 때 나오는 그림과 글 -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="설교 기록부">
-<meta property="og:title" content="설교 기록부">
+<meta property="og:site_name" content="설교기록노트">
+<meta property="og:title" content="설교기록노트">
 <meta property="og:description" content="언제 어디서 설교했는지 달력에 모으고, PDF 원고는 Word로 바꿔 함께 보관하세요. 휴대폰·태블릿·PC에 설치됩니다.">
 <meta property="og:url" content="https://sam8282911-ai.github.io/record/">
-<meta property="og:image" content="https://sam8282911-ai.github.io/record/og.jpg">
+<meta property="og:image" content="https://sam8282911-ai.github.io/record/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="설교 기록부">
+<meta name="apple-mobile-web-app-title" content="설교기록노트">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" as="image" type="image/webp" href="img/linen.webp">
 <link rel="preload" as="image" type="image/webp" href="img/frame.webp">
@@ -141,11 +141,13 @@ h1{margin:0;font:700 clamp(32px,4vw,46px)/1.15 var(--serif);letter-spacing:-.01e
 /* 달력 */
 .calhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .calhead h2{margin:0 auto 0 0;display:flex;align-items:baseline;gap:12px;font-weight:400;line-height:1}
+.cnav{display:flex;align-items:center;gap:8px;margin-left:auto}
 .mo{font:700 25px/1 var(--serif)}
 .mo b{font:500 82px/.86 var(--num);letter-spacing:-.03em;margin-right:5px}
 .yr{font:500 23px/1 var(--num);letter-spacing:.04em;color:var(--ink2)}
 #todayBtn{border-radius:999px}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:22px;border-top:1px solid var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:22px;border-top:1px solid var(--ink);touch-action:pan-y pinch-zoom}
+.feast{display:none}
 .dw{padding:9px 0 8px;text-align:center;font-size:13px;font-weight:600;color:var(--ink2);border-bottom:1px solid var(--rule)}
 .dw.su,.sun .dn{color:var(--red)}
 .cell{min-height:92px;padding:5px 2px 7px;border-bottom:1px solid var(--rule6);display:flex;flex-direction:column;gap:3px;cursor:pointer}
@@ -155,7 +157,7 @@ h1{margin:0;font:700 clamp(32px,4vw,46px)/1.15 var(--serif);letter-spacing:-.01e
 .today .dn{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M27.5 5.2C18.4 2.3 7.6 6.6 4.6 15.8 1.5 25.600 8.200 36 19.100 36.400 29.600 36.800 37.200 28.800 36.200 18.900 35.300 10.300 27.200 4.300 16.800 5.400' fill='none' stroke='%23b3283f' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E") 50%/100% no-repeat}
 .sel{background:linear-gradient(rgba(160,27,50,.07),rgba(160,27,50,.07));border-radius:9px}
 .sel .dn{background:var(--wine);color:#fdeecb;box-shadow:0 1px 3px rgba(70,20,20,.4)}
-.lit{font-size:12px;line-height:1.3;letter-spacing:-.05em;padding-left:4px;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:12px;line-height:1.3;letter-spacing:-.05em;padding-left:4px;color:var(--red);word-break:keep-all;overflow:hidden}
 .ps{display:grid;gap:4px}
 /* 형광펜으로 그은 설교 제목 */
 .pill{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;width:100%;min-height:0;padding:2px 5px 0;border:0;border-bottom:3px solid transparent;border-radius:5px 3px 6px 3px;background:linear-gradient(97deg,transparent 0,var(--mark) 3%,var(--mark2) 11%,var(--mark2) 88%,var(--mark) 97%,transparent 100%);color:var(--ink);font:700 13px/1.4 var(--serif);text-align:left;white-space:normal;overflow:hidden;cursor:pointer}
@@ -175,6 +177,7 @@ h1{margin:0;font:700 clamp(32px,4vw,46px)/1.15 var(--serif);letter-spacing:-.01e
 .ct{display:inline;font:700 20px/1.45 var(--serif)}
 .ref{display:block;margin-top:2px;color:var(--red);font:400 16px/1.5 var(--serif)}
 .meta{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;color:var(--ink2);font-size:14px;margin-top:5px}
+.nb{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .badge{display:inline-flex;align-items:center;gap:4px;padding:0 9px;border-radius:999px;border:1px solid currentColor;font-size:13px;line-height:1.65;font-weight:600}
 .badge.r{color:var(--red)}
 .empty{text-align:center;padding:26px 4px 4px}
@@ -196,10 +199,12 @@ h1{margin:0;font:700 clamp(32px,4vw,46px)/1.15 var(--serif);letter-spacing:-.01e
 .mcol.cur span{color:var(--red);font-weight:700}
 h4{margin:28px 0 12px;font:700 17px/1.4 var(--serif)}
 .bars{display:grid;gap:9px}
-.bar{display:grid;grid-template-columns:6.4em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14.5px}
+.bar{display:grid;grid-template-columns:7.4em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14.5px}
+/* 데살로니가전서처럼 긴 이름도 다 보이게: 가장 긴 이름에 칸을 맞춥니다 */
+@supports(grid-template-columns:subgrid){.bars{grid-template-columns:minmax(5.2em,max-content) minmax(0,1fr) max-content;column-gap:12px}.bars>*{grid-column:1/-1}.bar{grid-template-columns:subgrid;column-gap:12px}}
 .bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar i{display:block;height:13px;min-width:8px;border-radius:4px 3px 5px 3px;background:linear-gradient(97deg,transparent 0,var(--mark) 2%,var(--mark2) 8%,var(--mark2) 92%,var(--mark) 98%,transparent 100%)}
-.bar b{font:500 19px/1 var(--num);text-align:right}
+.bar b{font:500 19px/1 var(--num);text-align:right;white-space:nowrap}
 
 /* 목차 */
 .search{display:flex;align-items:center;gap:9px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;background:var(--field);color:var(--ink2);box-shadow:inset 0 1px 3px rgba(80,55,30,.10)}
@@ -218,6 +223,9 @@ h4{margin:28px 0 12px;font:700 17px/1.4 var(--serif)}
 .tt{display:grid}
 .tt b{font:700 17.5px/1.6 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tt span{font-size:14px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 원고 안에서 찾았을 때: 그 낱말이 든 대목 */
+.tt .sn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;margin-top:3px;font:400 15px/1.6 var(--serif);white-space:normal}
+mark{padding:0 1px;border-radius:3px;background:var(--mark2);color:var(--ink)}
 .lead{margin-top:1.2em;border-bottom:2px dotted var(--rule)}
 .td{font:500 19px/1.5 var(--num)}
 .mbtn{width:100%;margin-top:18px}
@@ -253,6 +261,7 @@ legend small{font-weight:400}
 .drop.over{background:var(--mark2)}
 .drop b{display:block;font:700 18px/1.4 var(--serif);margin:8px 0 3px}
 .drop>div>span{font-size:14px;color:var(--ink2)}
+.drop .hwp{display:block;margin-top:2px}
 .drop .big{width:34px;height:34px;color:var(--gl)}
 .fbox{display:flex;flex-wrap:wrap;align-items:center;gap:12px;text-align:left;cursor:default}
 .fbox .nm{flex:1 1 220px}
@@ -311,6 +320,7 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
 .hist button{width:100%;justify-content:flex-start;gap:12px;border:0;border-radius:0;background:none;padding:0;font:400 16px/1.4 var(--serif)}
 .hist button span{font:500 18px/1 var(--num);color:var(--red)}
 .rfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid var(--rule)}
+.rfoot [data-act=again]{margin-left:auto}
 
 /* 맨 아래: 바느질한 가죽에 금박 십자가와 개발자 표시 */
 .foot{position:relative;z-index:1;width:min(760px,calc(100% - 40px));margin:0 auto 64px;padding:38px 26px 24px;border-radius:16px;text-align:center;color:#f0d9a4;background:radial-gradient(90% 90% at 50% 50%,rgba(34,3,9,.62),rgba(34,3,9,.34) 78%,rgba(34,3,9,.12)),url(img/leather.webp) 0 0/256px var(--wine)}
@@ -422,12 +432,12 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
 @media(max-width:600px){
  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
  .cover{display:block;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0}
- .top{flex-wrap:nowrap;gap:10px}
- .brand{gap:12px;flex:1}
+ .top{gap:8px 10px}
+ .brand{gap:12px;flex:1 1 auto}.brand>div{flex:1}
  .emb{width:52px;height:66px;margin:0 -2px -4px 0}
- h1{font-size:clamp(24px,7.6vw,29px)}
+ h1{font-size:clamp(24px,7.6vw,29px);white-space:nowrap}
  .verse{font-size:13.5px;margin-top:3px;letter-spacing:-.01em}
- .verse{white-space:nowrap}.top:has(#instBtn:not([hidden])) .vs{display:none}
+ .verse{width:0;min-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top:has(#instBtn:not([hidden])) .vs{display:none}
  .acts .plain{padding:0 12px;min-height:44px;font-size:14px}
  /* 밀랍 인장 하나로 줄어드는 새 기록 단추 */
  .add{position:fixed;z-index:6;right:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px));width:84px;height:96px;padding:0;border-radius:42px;background:none;display:block}
@@ -446,13 +456,14 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
  .tabs{position:fixed;z-index:5;inset:auto 0 0;top:auto;left:0;display:flex;align-items:flex-end;gap:4px;padding:0 6px calc(6px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(60,35,15,0),rgba(60,35,15,.34) 60%)}
  .tabs a,.tabs a:hover,.tabs a[aria-current=page]{flex:1;width:auto;height:56px;padding:2px 0 0;gap:2px;border-radius:11px 11px 4px 4px;font-size:12px;background:linear-gradient(180deg,rgba(255,255,255,.42) 0,rgba(255,255,255,.12) 34%,rgba(80,45,20,.10)),var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 -2px 6px rgba(60,35,15,.26)}
  .tabs a[aria-current=page]{height:64px;font-weight:700}
- .calhead{gap:4px}.calhead h2{gap:9px}.calhead #todayBtn{padding:0 11px}
+ .calhead,.cnav{gap:4px}.calhead h2{gap:9px}.calhead #todayBtn{padding:0 11px}
  .mo{font-size:20px}.mo b{font-size:64px}.yr{font-size:19px}
  .calhead .icon{width:40px;min-height:40px}.calhead #todayBtn{min-height:40px}
  .cal{margin-top:16px}
  .cell{min-height:58px;padding:4px 0 5px;align-items:center;gap:2px}
  .dn{align-self:center;width:38px;height:38px;font-size:20px}
  .lit,.more{display:none}
+ .feast{display:flex;flex-wrap:wrap;gap:0 16px;margin:9px 0 -14px;font:400 14.5px/1.6 var(--serif);color:var(--red)}
  .ps{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-height:8px}
  .pill{width:7px;height:7px;padding:0;border:0;font-size:0;border-radius:50%;background:var(--red)}
  .cell:has(.pill):not(.sel):not(.today) .dn{border-radius:9px 6px 10px 6px;height:30px;margin:4px 0;background:linear-gradient(97deg,transparent 0,var(--mark) 7%,var(--mark2) 22%,var(--mark2) 80%,var(--mark) 94%,transparent 100%)}
@@ -464,6 +475,7 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
  .bkb{padding:24px 16px 18px}
  .fc .nm{flex-basis:calc(100% - 56px)}
  .gone span{flex-basis:100%}
+ .rfoot [data-act=again]{order:-1;flex:1 1 100%}
  .steps button{white-space:normal;text-align:left}
  .foot{width:calc(100% - 28px);margin-bottom:26px;padding:28px 14px 16px;border-radius:12px;background-size:auto,192px}
  .foot::before{border-image:url(img/patch.webp) 96/36px/15px round}
@@ -471,9 +483,10 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
  #rd,#ed{width:100vw;max-height:none;height:100vh;height:100dvh;margin:0}
  #rd .sheet,#ed .sheet{height:100%;max-height:none;border-radius:0;--sp:20px;padding:calc(18px + env(safe-area-inset-top,0px)) var(--sp) 24px;box-shadow:none}
  #ed .sheet{padding-bottom:0}
- #ed .x{margin:-4px -6px 0 8px}#rd .x{margin:-4px -6px -44px 8px}
+ #ed .x{position:relative;margin:-4px -6px 0 8px}#rd .x{margin:-4px -6px -44px 8px}
 }
-@media(max-width:345px){.calhead h2{flex-basis:100%;margin-bottom:6px}.verse{letter-spacing:-.04em}.page,.page.l,.page.r{padding-left:18px;padding-right:12px}}
+@media(max-width:345px){.brand{gap:10px}.emb{width:44px;height:56px}.calhead h2{margin-bottom:6px}.verse{letter-spacing:-.04em}.page,.page.l,.page.r{padding-left:18px;padding-right:12px}}
+@media(max-width:300px){.brand{gap:8px}.emb{width:36px;height:46px}h1{font-size:21px}.verse{display:none}.top{gap:8px}.acts .plain{padding:0 9px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* 개발자가 앱을 멈췄을 때 */
@@ -489,7 +502,10 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
 .clw a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
 
 /* 밤에는 사진도 조금 어둡게 */
-@media(prefers-color-scheme:dark){.spread::before,.rib,.emb,.empty .ill,.clb img{filter:brightness(.8)}}
+@media(prefers-color-scheme:dark){.drop{background:rgba(255,255,255,.035)}.spread::before,.rib,.emb,.empty .ill,.clb img{filter:brightness(.8)}}
+/* very large letters on a narrow phone: the words of the plate wrap instead of sticking out of it; with room enough nothing changes */
+.dev .who{min-width:0}
+.dev .kk{white-space:normal;text-align:start}
 </style>
 </head>
 <body>
@@ -497,7 +513,7 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
 <header class="top">
  <div class="brand">
   <img class="emb" src="img/bible.webp" width="86" height="110" alt="">
-  <div><h1>설교 기록부</h1><p class="verse">너는 말씀을 전파하라<span class="vs"> · 디모데후서 4:2</span></p></div>
+  <div><h1>설교기록노트</h1><p class="verse">너는 말씀을 전파하라<span class="vs"> · 디모데후서 4:2</span></p></div>
  </div>
  <div class="acts">
   <button type="button" class="plain" id="instBtn" hidden>앱으로 설치</button>
@@ -508,6 +524,7 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
 <div class="ann" id="inappBar" hidden><p id="inappT"></p><button type="button" class="wine" id="inappGo">크롬·사파리로 열기</button></div>
 <div class="ann" id="draftBar" role="status" hidden><p id="draftT"></p><button type="button" class="wine" id="draftGo">이어서 쓰기</button><button type="button" class="plain" id="draftNo">버리기</button></div>
 <div class="ann" id="updBar" role="status" hidden><p>새 버전이 준비되었습니다. 저장한 기록은 그대로 남습니다.</p><button type="button" class="wine" id="updGo">지금 바꾸기</button><button type="button" class="plain" id="updNo">나중에</button></div>
+<div class="ann" id="nameBar" role="status" hidden><p>앱 이름이 「설교기록노트」로 바뀌었습니다. 저장한 기록은 그대로입니다. 아이콘에 예전 이름이 남아 있어도 앱을 지우지 마세요. 지우면 기록도 함께 지워질 수 있습니다.</p><button type="button" class="plain" id="nameOk">알겠습니다</button></div>
 <p class="note" id="note" role="status" hidden></p>
 
 <div class="desk">
@@ -519,11 +536,14 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
    <article class="page l">
     <div class="calhead">
      <h2><span class="mo"><b id="calM"></b>월</span><span class="yr" id="calY"></span></h2>
+     <div class="cnav">
      <button type="button" class="icon plain" id="prevM" aria-label="이전 달"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
      <button type="button" class="plain" id="todayBtn">오늘</button>
      <button type="button" class="icon plain" id="nextM" aria-label="다음 달"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+     </div>
     </div>
     <div class="cal" id="cal"></div>
+    <p class="feast" id="feast" hidden></p>
    </article>
    <article class="page r" id="dayPage">
     <div class="dayhead">
@@ -544,7 +564,7 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
    <article class="page l">
     <h2 class="ph">목차</h2>
     <p class="sub">기록한 설교를 최근 것부터 모았습니다.</p>
-    <label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="제목, 본문, 장소, 메모로 찾기" aria-label="설교 찾기"></label>
+    <label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="제목, 본문, 장소, 원고로 찾기" aria-label="설교 찾기"></label>
     <div class="filters">
      <select id="fy" aria-label="연도"></select>
      <select id="fs" aria-label="예배"></select>
@@ -638,8 +658,8 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
      <div class="orn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2h3.4v6.3H20v3.4h-6.3V22h-3.4V11.7H4V8.3h6.3z" fill="currentColor" stroke="none"/></svg></div>
      <p class="muted">쓰다가 막히는 점, 고쳤으면 하는 점은 아래 메일이나 카카오톡, 게시판에 남겨 주세요.</p>
      <div class="credit" id="credit-info" translate="no">
-      <div class="devrow"><div class="dev"><span class="seal"><span>프로그램</span><span>수정 문의</span></span><span class="who"><span class="dnm">총신신대원 황성민 전도사</span><a href="mailto:8282911a@naver.com?subject=%5B%EC%84%A4%EA%B5%90%20%EA%B8%B0%EB%A1%9D%EB%B6%80%5D%20%EB%AC%B8%EC%9D%98" data-mail>8282911a@naver.com</a><button type="button" class="kk" data-kakao>카카오톡 친구 추가</button></span></div><a class="bdq" href="https://sam8282911-ai.github.io/board/?app=record#qna" data-board target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v8a2.5 2.5 0 0 1-2.5 2.5h-7L7 21v-3.5H5A2.5 2.5 0 0 1 2.5 15V7A2.5 2.5 0 0 1 5 4.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg>질문·후기 게시판</a></div>
-      <p class="copy">이 프로그램의 저작권은 개발자에게 있습니다. 허락 없이 복제·수정·재배포하거나 개발자 표시를 지우거나 바꿀 수 없습니다. <span class="sign">© 2026.12.22. 황성민.</span> <span class="ver">버전 v5</span></p>
+      <div class="devrow"><div class="dev"><span class="seal"><span>프로그램</span><span>수정 문의</span></span><span class="who"><span class="dnm">총신신대원 황성민 전도사</span><a href="mailto:8282911a@naver.com?subject=%5B%EC%84%A4%EA%B5%90%EA%B8%B0%EB%A1%9D%EB%85%B8%ED%8A%B8%5D%20%EB%AC%B8%EC%9D%98" data-mail>8282911a@<wbr>naver.com</a><button type="button" class="kk" data-kakao>카카오톡 친구 추가</button></span></div><a class="bdq" href="https://sam8282911-ai.github.io/board/?app=record#qna" data-board target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v8a2.5 2.5 0 0 1-2.5 2.5h-7L7 21v-3.5H5A2.5 2.5 0 0 1 2.5 15V7A2.5 2.5 0 0 1 5 4.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg>질문·후기 게시판</a></div>
+      <p class="copy">이 프로그램의 저작권은 개발자에게 있습니다. 허락 없이 복제·수정·재배포하거나 개발자 표시를 지우거나 바꿀 수 없습니다. <span class="sign">© 2026.12.22. 황성민.</span> <span class="ver">버전 v6</span></p>
      </div>
     </div>
    </article>
@@ -670,8 +690,8 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
 <footer class="foot">
  <img class="fcross" src="img/cross.webp" width="50" height="70" alt="">
  <div class="credit" id="credit-main" translate="no">
-  <div class="devrow"><div class="dev"><span class="seal"><span>프로그램</span><span>수정 문의</span></span><span class="who"><span class="dnm">총신신대원 황성민 전도사</span><a href="mailto:8282911a@naver.com?subject=%5B%EC%84%A4%EA%B5%90%20%EA%B8%B0%EB%A1%9D%EB%B6%80%5D%20%EB%AC%B8%EC%9D%98" data-mail>8282911a@naver.com</a><button type="button" class="kk" data-kakao>카카오톡 친구 추가</button></span></div><a class="bdq" href="https://sam8282911-ai.github.io/board/?app=record#qna" data-board target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v8a2.5 2.5 0 0 1-2.5 2.5h-7L7 21v-3.5H5A2.5 2.5 0 0 1 2.5 15V7A2.5 2.5 0 0 1 5 4.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg>질문·후기 게시판</a></div>
-  <p class="copy">이 프로그램의 저작권은 개발자에게 있습니다. 허락 없이 복제·수정·재배포하거나 개발자 표시를 지우거나 바꿀 수 없습니다. <span class="sign">© 2026.12.22. 황성민.</span> <span class="ver">버전 v5</span></p>
+  <div class="devrow"><div class="dev"><span class="seal"><span>프로그램</span><span>수정 문의</span></span><span class="who"><span class="dnm">총신신대원 황성민 전도사</span><a href="mailto:8282911a@naver.com?subject=%5B%EC%84%A4%EA%B5%90%EA%B8%B0%EB%A1%9D%EB%85%B8%ED%8A%B8%5D%20%EB%AC%B8%EC%9D%98" data-mail>8282911a@<wbr>naver.com</a><button type="button" class="kk" data-kakao>카카오톡 친구 추가</button></span></div><a class="bdq" href="https://sam8282911-ai.github.io/board/?app=record#qna" data-board target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v8a2.5 2.5 0 0 1-2.5 2.5h-7L7 21v-3.5H5A2.5 2.5 0 0 1 2.5 15V7A2.5 2.5 0 0 1 5 4.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg>질문·후기 게시판</a></div>
+  <p class="copy">이 프로그램의 저작권은 개발자에게 있습니다. 허락 없이 복제·수정·재배포하거나 개발자 표시를 지우거나 바꿀 수 없습니다. <span class="sign">© 2026.12.22. 황성민.</span> <span class="ver">버전 v6</span></p>
  </div>
  <p class="plinks foot-policy"><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a></p>
 </footer>
@@ -680,12 +700,12 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
 <section id="closed" role="alertdialog" aria-modal="true" aria-labelledby="clT" tabindex="-1" hidden>
  <div class="clb">
   <img src="img/bible.webp" width="138" height="176" alt="">
-  <h2 id="clT">지금은 설교 기록부를 쓸 수 없습니다</h2>
+  <h2 id="clT">지금은 설교기록노트를 쓸 수 없습니다</h2>
   <p id="clM"></p>
   <p id="clKeep">저장하신 기록과 원고는 지우지 않았습니다. 이 기기에 그대로 있으니 아래에서 파일로 받아 두세요.</p>
   <div class="row" id="clRow"><button type="button" class="wine" id="clZip">기록 모두 받기</button><button type="button" class="plain" id="clCsv">목록만 받기 (엑셀용)</button></div>
   <p class="hint" id="clStat" role="status"></p>
-  <p class="clw">문의 <a href="mailto:8282911a@naver.com?subject=%5B%EC%84%A4%EA%B5%90%20%EA%B8%B0%EB%A1%9D%EB%B6%80%5D%20%EB%AC%B8%EC%9D%98">8282911a@naver.com</a><button type="button" class="link" id="clAgain">다시 확인</button></p>
+  <p class="clw">문의 <a href="mailto:8282911a@naver.com?subject=%5B%EC%84%A4%EA%B5%90%EA%B8%B0%EB%A1%9D%EB%85%B8%ED%8A%B8%5D%20%EB%AC%B8%EC%9D%98">8282911a@naver.com</a><button type="button" class="link" id="clAgain">다시 확인</button></p>
  </div>
 </section>
 
@@ -701,6 +721,7 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
     <svg class="i big" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></svg>
     <b>PDF 원고를 끌어다 놓거나 눌러서 고르세요</b>
     <span>여러 개를 고르면 하나씩 차례로 기록합니다 · Word 파일은 저절로 만들어집니다</span>
+    <span class="hwp">한글(HWP) 원고는 한글에서 「PDF로 저장하기」를 한 뒤 올려 주세요</span>
    </div>
    <div class="fbox" id="fileBox" hidden>
     <span class="ft pdf">PDF</span>
@@ -712,7 +733,7 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
   <div class="grid2">
    <label class="f wide">설교 제목<input id="f-title" maxlength="120" placeholder="예: 빛으로 오신 예수"></label>
    <label class="f">성경 본문<input id="f-ref" maxlength="80" placeholder="예: 요한복음 1:1-14" list="dl-books" autocomplete="off"></label>
-   <label class="f">날짜<input id="f-date" type="date"></label>
+   <div><label class="f">날짜<input id="f-date" type="date" aria-describedby="dateH"></label><p class="hint" id="dateH" role="status" hidden></p></div>
    <label class="f">시간<input id="f-time" type="time"></label>
    <label class="f">예배<select id="f-svc"></select></label>
    <label class="f">장소<input id="f-place" list="dl-places" maxlength="80" placeholder="교회·기관 이름" autocomplete="off"></label>
@@ -755,7 +776,7 @@ dialog::backdrop{background:rgba(48,33,22,.58)}
 <input type="file" id="multiPdf" accept="application/pdf,.pdf" multiple hidden>
 <input type="file" id="impFile" accept=".zip,.json,application/zip,application/json" hidden>
 <datalist id="dl-books"></datalist><datalist id="dl-places"></datalist>
-<p class="ann" id="oldBar" hidden>이 기기의 브라우저가 오래되어 설교 기록부를 쓸 수 없습니다. 아이폰·아이패드는 iOS 15.4 이상으로, 그 밖의 기기는 크롬이나 엣지를 새 버전으로 바꾼 뒤 다시 열어 주세요.</p>
+<p class="ann" id="oldBar" hidden>이 기기의 브라우저가 오래되어 설교기록노트를 쓸 수 없습니다. 아이폰·아이패드는 iOS 15.4 이상으로, 그 밖의 기기는 크롬이나 엣지를 새 버전으로 바꾼 뒤 다시 열어 주세요.</p>
 <script>
 /* a browser too old to run the app gets a plain message instead of a dead page */
 (function(){var d=document.createElement('dialog');if(!d.showModal||!window.indexedDB||!Object.hasOwn||!window.structuredClone){var o=document.getElementById('oldBar');document.body.insertBefore(o,document.body.firstChild);o.hidden=false}})();
@@ -824,12 +845,24 @@ function bookOf(r){
  const m=s.match(/^([가-힣]{1,2})\s*\d/);return m?BOOKS.find(b=>b.a===m[1])||null:null;
 }
 const chOf=r=>{const s=String(r||'');const m=s.match(/(\d{1,3})\s*(?:[:：]|장)/)||s.match(/[가-힣]\s*(\d{1,3})(?!\d)/);return m?+m[1]:null};
-const REF_RE=new RegExp(`(${BOOKS.map(b=>b.n).sort((a,b)=>b.length-a.length).join('|')})\\s*\\d{1,3}\\s*(?:[:：]\\s*\\d{1,3}(?:\\s*[-~–]\\s*(?:\\d{1,3}\\s*[:：]\\s*)?\\d{1,3})?|장[^\\n]{0,14})`);
+/* 로마서 8:28-30 · 로마서 8장 28-30절 · 시편 23편 1절부터 6절: the passage alone, without the words that follow it */
+const REF_RE=new RegExp(`(${BOOKS.map(b=>b.n).sort((a,b)=>b.length-a.length).join('|')})\\s*\\d{1,3}\\s*(?:[:：]\\s*\\d{1,3}(?:\\s*[-~–]\\s*(?:\\d{1,3}\\s*[:：]\\s*)?\\d{1,3})?|[장편](?:\\s*\\d{1,3}(?:\\s*절)?\\s*(?:[-~–]|에서|부터)\\s*(?:\\d{1,3}\\s*장\\s*)?\\d{1,3}(?:\\s*절)?|\\s*\\d{1,3}\\s*절)?)`);
+const onlyRef=l=>REF_RE.test(l)&&l.replace(REF_RE,'').replace(/[\s()\[\]<>「」『』:：,·\-~–]|말씀|성경|봉독/g,'').length<3;
+/* the day a manuscript was preached, if its file name or first lines tell: 2026-12-20, 2026년 12월 20일, 20261220, 261220 */
+function dayIn(fname,text){
+ const n=String(fname).replace(/\.pdf$/i,'');
+ const m=n.match(/((?:19[5-9]|20\d)\d)\s*[.\-_\/년]\s*(\d{1,2})\s*[.\-_\/월]\s*(\d{1,2})/)||text.match(/(20\d{2})\s*[.\-_\/년]\s*(\d{1,2})\s*[.\-_\/월]\s*(\d{1,2})/)||n.match(/(?:^|\D)((?:19[5-9]|20\d)\d)(\d{2})(\d{2})/);
+ const s=!m&&n.match(/(?:^|\D)(\d{2})(\.?)(\d{2})\2(\d{2})(?!\d)/);
+ const p=m?[+m[1],+m[2],+m[3]]:s?[(+s[1]>new Date().getFullYear()%100+1?1900:2000)+ +s[1],+s[3],+s[4]]:null;if(!p)return'';
+ const d=new Date(p[0],p[1]-1,p[2]);return d.getMonth()===p[1]-1&&d.getDate()===p[2]?ymd(d):'';
+}
 
 /* church calendar */
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return new Date(y,Math.floor(n/31)-1,n%31+1)}
 const nthSun=(y,m,n)=>{const d=new Date(y,m,1);return new Date(y,m,1+(7-d.getDay())%7+7*(n-1))};
 const lastSun=(y,m)=>{const d=new Date(y,m+1,0);return addD(d,-d.getDay())};
+/* 설날 and 추석 of 1980–2060, four digits each (month, day). Checked against the new moons in Seoul. */
+const LUNAR='021609230205091201251001021309210202091002200929020909180129100702180925020609140127100302150922020409110123093002100920013109090219092702080916012810050216092402050912012410010212092102010911012209280209091801291006021809250207091401261003021409220203091201230930021009190131090802190927020809150128100402160924020509130125100102120921020109100122092902100917012910060217092502070915012710030213092202030912012310010211091901310908021909270208091601281004021509240204091301241002021209210201091001220928021009170130100502170925020609150126100402140922020209110123093002110919020109070219092602080916012810050215092402040913012410020212092102020909';
 const LIT={};
 function lit(y){
  if(LIT[y])return LIT[y];
@@ -839,12 +872,14 @@ function lit(y){
  put(nthSun(y,4,1),'어린이주일');put(nthSun(y,4,2),'어버이주일');put(nthSun(y,6,1),'맥추감사주일');put(lastSun(y,9),'종교개혁주일');put(nthSun(y,10,3),'추수감사주일');
  [3,2,1,0].forEach((k,i)=>put(addD(a4,-7*k),`대림절 ${i+1}주`));
  put(nthSun(y,11,2),'성서주일');put(c,'성탄절');put(new Date(y,11,31),'송구영신');
+ const mo=y<1980?'':LUNAR.slice((y-1980)*8,(y-1979)*8);if(mo)[['설날',0],['추석',4]].forEach(([n,i])=>put(new Date(y,+mo.slice(i,i+2)-1,+mo.slice(i+2,i+4)),n));
  return LIT[y]=o;
 }
 const litOf=k=>lit(+k.slice(0,4))[k]||'';
 
 /* ---------- state ---------- */
-const APP='설교 기록부',SITE='https://sam8282911-ai.github.io/record/',BOARD='https://sam8282911-ai.github.io/board/?app=record#qna';
+/* KIND is the mark inside every saved file. It stays the same whatever the app is called: older backups and devices know the app's files by it. */
+const APP='설교기록노트',KIND='설교 기록부',SITE='https://sam8282911-ai.github.io/record/',BOARD='https://sam8282911-ai.github.io/board/?app=record#qna';
 const MB=1048576,DAY=864e5,MAXPDF=100*MB,KEEP=30*DAY;
 const UA=navigator.userAgent,IOS=/iP(hone|ad|od)/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),ANDROID=/Android/i.test(UA),PC=!IOS&&!ANDROID;
 const APPWIN=['standalone','minimal-ui','window-controls-overlay'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
@@ -940,10 +975,10 @@ async function commit(recs,ops=[]){
  rev=newId('r');await dbWrite([...recs.flatMap(opsFor),...ops,['docs','k/rev',rev]]);
  recs.forEach(toMem);if(chan)chan.postMessage(rev);
 }
-const pack=r=>({app:APP,v:2,id:r.id,at:r.at,hist:r.hist,was:r.was,gone:r.gone,...(r.gone?{goneAt:r.goneAt}:{}),doc:r.doc,body:r.body});
+const pack=r=>({app:KIND,v:2,id:r.id,at:r.at,hist:r.hist,was:r.was,gone:r.gone,...(r.gone?{goneAt:r.goneAt}:{}),doc:r.doc,body:r.body});
 function check(r,id){
  const bad=()=>oops('읽을 수 없는 기록입니다.','bad');
- if(!r||typeof r!=='object'||r.app!==APP||r.id!==id||!IDRE.test(id)||!Number.isSafeInteger(r.at)||r.at<=0)throw bad();
+ if(!r||typeof r!=='object'||r.app!==KIND||r.id!==id||!IDRE.test(id)||!Number.isSafeInteger(r.at)||r.at<=0)throw bad();
  const gone=r.gone===1||r.gone===2?r.gone:0;
  if(gone<2&&(!r.doc||typeof r.doc!=='object'))throw bad();
  return{id,at:r.at,hist:hist0(r.hist),was:was0(r.was),gone,goneAt:gone?+r.goneAt||r.at:0,doc:gone===2?null:bare(norm(id,r.doc)),body:gone<2&&typeof r.body==='string'?r.body:''};
@@ -962,7 +997,7 @@ function merge(a,b){
  return{rec,copy:{...o,id,hist:[],was:[],doc:{...o.doc,title:(o.doc.title||'제목 없음')+' (다른 기기에서 고친 사본)'}}};
 }
 const next=(r,o)=>({...r,...o,at:Math.max(Date.now(),r.at+1),hist:hist0([...r.hist,r.at])});
-const pdfUsed=(aid,but)=>[...S.values()].some(s=>s.id!==but&&s.pdf&&s.pdf.id===aid)||[...G].some(([id,g])=>id!==but&&g.doc&&g.doc.pdf&&g.doc.pdf.id===aid);
+const pdfUsed=(aid,but)=>[...S.values()].some(s=>s.id!==but&&s.pdf&&s.pdf.id===aid)||[...G].some(([id,g])=>id!==but&&g.doc&&g.doc.pdf&&g.doc.pdf.id===aid)||((K.get('draft')||{}).share||{}).id===aid;
 const trash=id=>lockW(async()=>{const r=await readRec(id);if(r&&!r.gone)await commit([next(r,{gone:1,goneAt:Date.now()})])});
 const revive=id=>lockW(async()=>{const r=await readRec(id);if(!r||r.gone!==1)return false;await commit([next(r,{gone:0,goneAt:0})]);return true});
 const wipe=(id,auto)=>lockW(async()=>{
@@ -976,7 +1011,7 @@ async function tidy(){
  for(const[id,g]of[...G])if(g.doc&&Date.now()-g.goneAt>KEEP)await wipe(id,true);
  await lockW(async()=>{
   const[ss,gg,kk]=await dbRanges(['s/','g/','k/draft']),ref=new Set();
-  for(const[,d]of[...ss,...gg.map(([k,g])=>[k,g.doc||{}]),...kk])if(d&&d.pdf&&d.pdf.id)ref.add(d.pdf.id);
+  for(const[,d]of[...ss,...gg.map(([k,g])=>[k,g.doc||{}]),...kk])if(d)for(const p of[d.pdf,d.share])if(p&&p.id)ref.add(p.id);
   const old=[...await dbKeys('blobs')].filter(k=>!ref.has(k)&&!(parseInt(String(k).slice(1,-5),36)>Date.now()-DAY));
   if(old.length){await dbWrite(old.map(k=>['blobs',k]));old.forEach(k=>have.delete(k))}
  });
@@ -1037,7 +1072,7 @@ function indexS(){
  sorted=[...S.values()].filter(s=>s.date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  num=new Map(sorted.map((s,i)=>[s.id,i+1]));
  byD=new Map();sorted.forEach(s=>{const a=byD.get(s.date)||[];a.push(s);byD.set(s.date,a)});
- $('#dl-places').innerHTML=[...new Set(sorted.map(s=>s.place).filter(Boolean))].map(p=>`<option value="${esc(p)}"></option>`).join('');
+ $('#dl-places').innerHTML=[...new Set(sorted.map(s=>s.place).filter(Boolean).reverse())].map(p=>`<option value="${esc(p)}"></option>`).join('');   // the latest place first
 }
 async function loadAll(){
  const before=[...have],n=kN,bl=new Set(await dbKeys('blobs')),[ss,gg,kk]=await dbRanges(['s/','g/','k/']);
@@ -1059,7 +1094,7 @@ async function reload(){
 function changed(){indexS();renderAll();syncSoon()}
 
 /* ---------- rendering ---------- */
-function renderAll(){renderCal();renderDay();renderStats();renderList();renderGone();paintBackup()}
+function renderAll(){renderCal();renderDay();renderStats();if($('#q').value)findSoon();renderList();renderGone();paintBackup()}
 
 function renderCal(){
  $('#calY').textContent=calY;$('#calM').textContent=calM+1;
@@ -1068,13 +1103,16 @@ function renderCal(){
  let h=[...DOW].map((d,i)=>`<div class="dw${i?'':' su'}">${d}</div>`).join('');
  for(let i=0;i<weeks*7;i++){
   const d=addD(start,i),k=ymd(d),list=byD.get(k)||[],l=litOf(k);
-  h+=`<div class="cell${d.getDay()?'':' sun'}${d.getMonth()!==calM?' out':''}${k===t?' today':''}${k===sel?' sel':''}" data-d="${k}"><button type="button" class="dn" aria-label="${esc(fdate(k))}${l?', '+esc(l):''}${list.length?`, 설교 ${list.length}편`:''}">${d.getDate()}</button>${l?`<span class="lit">${esc(l)}</span>`:''}<span class="ps">${list.slice(0,2).map(s=>`<button type="button" class="pill" data-id="${esc(s.id)}" title="${esc(s.title||'제목 없음')}">${esc(s.title||'제목 없음')}</button>`).join('')}${list.length>2?`<span class="more">+${list.length-2}편</span>`:''}</span></div>`;
+  h+=`<div class="cell${d.getDay()?'':' sun'}${d.getMonth()!==calM?' out':''}${k===t?' today':''}${k===sel?' sel':''}" data-d="${k}"><button type="button" class="dn" aria-label="${esc(fdate(k))}${l?', '+esc(l):''}${list.length?`, 설교 ${list.length}편`:''}">${d.getDate()}</button>${l?`<span class="lit">${esc(l).replaceAll(' · ','<br>').replaceAll('주일','<wbr>주일')}</span>`:''}<span class="ps">${list.slice(0,2).map(s=>`<button type="button" class="pill" data-id="${esc(s.id)}" title="${esc(s.title||'제목 없음')}">${esc(s.title||'제목 없음')}</button>`).join('')}${list.length>2?`<span class="more">+${list.length-2}편</span>`:''}</span></div>`;
  }
  $('#cal').innerHTML=h;
+ /* a phone's squares are too small for the names of the feasts: they stand in a line below */
+ const fe=[];for(let i=1;i<=last.getDate();i++){const l=litOf(ymd(new Date(calY,calM,i)));if(l)fe.push(`<span>${i}일 ${esc(l)}</span>`)}
+ $('#feast').innerHTML=fe.join('');$('#feast').hidden=!fe.length;
 }
 const meta=s=>{
  const bits=[s.service,s.place,s.aud.join('·')].filter(Boolean).map(esc);
- if(s.wx)bits.push(`${ico(s.wx,'sm')} ${esc(wxL(s.wx))}${s.temp!=null?` ${esc(s.temp)}℃`:''}`);
+ if(s.wx)bits.push(`<span class="nb">${ico(s.wx,'sm')}${esc(wxL(s.wx))}${s.temp!=null?` ${esc(s.temp)}℃`:''}</span>`);
  if(s.date>todayS())bits.push('<span class="badge r">예정</span>');
  return bits.join('<span aria-hidden="true">·</span>');
 };
@@ -1086,7 +1124,7 @@ function renderDay(){
  const box=$('#dayList');
  if(!loaded){box.innerHTML='<p class="muted">기록을 불러오는 중…</p>';return}
  if(list.length)box.innerHTML=list.map(card).join('');
- else if(!S.size)box.innerHTML=`<div class="empty">${ILL}<h4>첫 설교를 기록해 보세요</h4><p class="muted">지난 설교 PDF를 여러 개 한꺼번에 골라도 됩니다. 하나씩 날짜·장소·대상·날씨를 확인하며 저장하고, Word 파일은 저절로 만들어집니다.</p><div class="row"><button type="button" class="wine" data-act="pdfs">${ico('upload')} PDF 올리기</button><button type="button" class="plain" data-act="new">직접 기록하기</button></div><p class="hint"><button type="button" class="link" data-act="bring">다른 기기에서 쓰던 기록 가져오기</button></p></div>`;
+ else if(!S.size)box.innerHTML=`<div class="empty">${ILL}<h4>첫 설교를 기록해 보세요</h4><p class="muted">지난 설교 PDF를 여러 개 한꺼번에 골라도 됩니다. 하나씩 날짜·장소·대상·날씨를 확인하며 저장하고, Word 파일은 저절로 만들어집니다. 한글(HWP) 원고는 PDF로 저장해서 올려 주세요.</p><div class="row"><button type="button" class="wine" data-act="pdfs">${ico('upload')} PDF 올리기</button><button type="button" class="plain" data-act="new">직접 기록하기</button></div><p class="hint"><button type="button" class="link" data-act="bring">다른 기기에서 쓰던 기록 가져오기</button></p></div>`;
  else box.innerHTML='<p class="muted">이 날의 설교 기록이 없습니다.</p>';
 }
 function renderStats(){
@@ -1100,23 +1138,45 @@ function renderStats(){
  $('#books').innerHTML=top.length?top.map(([b,n])=>`<div class="bar"><span>${esc(b)}</span><i style="width:${n/bmx*100}%"></i><b>${n}</b></div>`).join(''):'<p class="muted">본문을 적어 두면 성경별로 모아 보여 드립니다.</p>';
 }
 function fillSel(el,label,vals){const v=el.value;el.innerHTML=`<option value="">${label}</option>`+vals.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');el.value=vals.includes(v)?v:''}
+const qOf=()=>$('#q').value.trim().replace(/\s+/g,' ').toLowerCase();
+const inDoc=(s,q)=>[s.title,s.ref,s.place,s.service,s.notes,s.book,s.aud.join(' ')].join(' ').replace(/\s+/g,' ').toLowerCase().includes(q);
+/* The search box also looks inside the manuscripts. They are read a hundred at a time while somebody is searching; nothing but the few words around each find is kept. */
+let hits=new Map(),hitQ='',hunting=false,huntN=0,huntT=0;
+async function eachBody(fn,on){
+ if(memOnly){for(const[k,v]of mem.docs)if(k.startsWith('t/'))fn(k.slice(2),String(v&&v.body||''));return}
+ for(let from='t/',open=false;on();open=true){
+  const r=IDBKeyRange.bound(from,'t/\uffff',open),[ks,vs]=await dbTx('readonly',['docs'],s=>{const a=s.getAllKeys(r,100),b=s.getAll(r,100);return()=>[a.result,b.result]});
+  ks.forEach((k,i)=>fn(k.slice(2),String(vs[i]&&vs[i].body||'')));
+  if(ks.length<100)return;from=ks[ks.length-1];
+ }
+}
+async function findIn(q,me){
+ const found=new Map();
+ await eachBody((id,b)=>{const t=b.replace(/\s+/g,' '),i=t.toLowerCase().indexOf(q);if(i>=0)found.set(id,[(i>14?'…':'')+t.slice(Math.max(0,i-14),i),t.slice(i,i+q.length),t.slice(i+q.length,i+q.length+60)+'…'])},()=>me===huntN);
+ if(me===huntN){hits=found;hitQ=q}
+}
+function findSoon(){
+ clearTimeout(huntT);const q=qOf(),me=++huntN;
+ if(q.length<2||!loaded){hits=new Map();hitQ='';hunting=false;return}
+ hunting=true;huntT=setTimeout(()=>findIn(q,me).catch(()=>{}).finally(()=>{if(me===huntN){hunting=false;renderList()}}),200);
+}
 function filtered(){
- const q=$('#q').value.trim().toLowerCase(),fy=$('#fy').value,fs=$('#fs').value,fa=$('#fa').value,fp=$('#fp').value;
- return[...sorted].reverse().filter(s=>(!fy||s.date.startsWith(fy+'-'))&&(!fs||s.service===fs)&&(!fa||s.aud.includes(fa))&&(!fp||s.place===fp)&&(!q||[s.title,s.ref,s.place,s.service,s.notes,s.book,s.aud.join(' ')].join(' ').toLowerCase().includes(q)));
+ const q=qOf(),fy=$('#fy').value,fs=$('#fs').value,fa=$('#fa').value,fp=$('#fp').value;
+ return[...sorted].reverse().filter(s=>(!fy||s.date.startsWith(fy+'-'))&&(!fs||s.service===fs)&&(!fa||s.aud.includes(fa))&&(!fp||s.place===fp)&&(!q||inDoc(s,q)||(hitQ===q&&hits.has(s.id))));
 }
 function renderList(){
  fillSel($('#fy'),'모든 연도',[...new Set(sorted.map(s=>s.date.slice(0,4)))].reverse());
  fillSel($('#fs'),'모든 예배',[...new Set(sorted.map(s=>s.service).filter(Boolean))]);
  fillSel($('#fa'),'모든 대상',[...new Set(sorted.flatMap(s=>s.aud))]);
  fillSel($('#fp'),'모든 장소',[...new Set(sorted.map(s=>s.place).filter(Boolean))]);
- const list=filtered(),yc=new Map();list.forEach(s=>{const y=s.date.slice(0,4);yc.set(y,(yc.get(y)||0)+1)});
+ const list=filtered(),yc=new Map(),q=qOf();list.forEach(s=>{const y=s.date.slice(0,4);yc.set(y,(yc.get(y)||0)+1)});
  $('#cnt').textContent=list.length.toLocaleString('ko-KR');
  const ymx=Math.max(1,...yc.values());
  $('#years').innerHTML=[...yc].map(([y,n])=>`<div class="bar"><span>${y}년</span><i style="width:${n/ymx*100}%"></i><b>${n}</b></div>`).join('');
  let h='',yy='';
- list.slice(0,shown).forEach(s=>{const y=s.date.slice(0,4);if(y!==yy){yy=y;h+=`<h3 class="tocy">${y}년 <small>${yc.get(y)}편</small></h3>`}
-  h+=`<button type="button" class="toc" data-id="${esc(s.id)}"><span class="tn">${num.get(s.id)}</span><span class="tt"><b>${esc(s.title||'제목 없음')}</b><span>${esc([s.ref,s.place,s.service].filter(Boolean).join(' · '))||'&nbsp;'}</span></span><span class="lead"></span><span class="td">${+s.date.slice(5,7)}.${+s.date.slice(8,10)}</span></button>`});
- $('#toc').innerHTML=h||`<p class="muted">${sorted.length?'찾는 조건에 맞는 설교가 없습니다.':'아직 기록한 설교가 없습니다.'}</p>`;
+ list.slice(0,shown).forEach(s=>{const y=s.date.slice(0,4),w=q&&hitQ===q&&!inDoc(s,q)?hits.get(s.id):null;if(y!==yy){yy=y;h+=`<h3 class="tocy">${y}년 <small>${yc.get(y)}편</small></h3>`}
+  h+=`<button type="button" class="toc" data-id="${esc(s.id)}"><span class="tn">${num.get(s.id)}</span><span class="tt"><b>${esc(s.title||'제목 없음')}</b><span>${esc([s.ref,s.place,s.service].filter(Boolean).join(' · '))||(w?'':'&nbsp;')}</span>${w?`<span class="sn">${esc(w[0])}<mark>${esc(w[1])}</mark>${esc(w[2])}</span>`:''}</span><span class="lead"></span><span class="td">${+s.date.slice(5,7)}.${+s.date.slice(8,10)}</span></button>`});
+ $('#toc').innerHTML=h||`<p class="muted">${!sorted.length?'아직 기록한 설교가 없습니다.':hunting?'원고에서 찾는 중…':'찾는 조건에 맞는 설교가 없습니다.'}</p>`;
  $('#moreBtn').hidden=list.length<=shown;
 }
 function renderGone(){
@@ -1137,6 +1197,13 @@ function route(){
 }
 function moveM(n){calM+=n;while(calM<0){calM+=12;calY--}while(calM>11){calM-=12;calY++}renderCal();renderStats()}
 function pick(k){sel=k;const d=pd(k);if(d.getMonth()!==calM||d.getFullYear()!==calY){calY=d.getFullYear();calM=d.getMonth();renderStats()}renderCal();renderDay()}
+/* an installed app stays open for days: when the date has changed, 「오늘」 moves along, and so does the chosen day if it was the old today */
+let day0=sel;
+function newDay(){
+ const t=todayS(),was=day0;if(t===was||!loaded||locked||closed)return;day0=t;
+ if(sel===was){const d=pd(was);if(calY===d.getFullYear()&&calM===d.getMonth())pick(t);else sel=t}
+ renderAll();
+}
 function goTo(h){if(location.hash!=='#'+h)location.hash=h;route();const t=$('main.book');if(t)t.scrollIntoView({block:'start'})}
 
 /* ---------- reader ---------- */
@@ -1166,7 +1233,7 @@ ${s.pdf?`<div class="both"><button type="button" class="wine" data-dl="both">${i
 ${s.notes?`<aside class="notes"><h3>설교 후 메모</h3><p>${esc(s.notes)}</p></aside>`:''}
 <div class="text" id="rdText"><p class="muted">원고를 펼치는 중…</p></div>
 ${hist.length?`<div class="hist"><h3>같은 본문의 다른 설교</h3>${hist.map(x=>`<button type="button" data-open="${esc(x.id)}"><span>${x.date.replaceAll('-','.')}</span>${esc(x.title)}${x.place?' · '+esc(x.place):''}</button>`).join('')}</div>`:''}
-<div class="rfoot"><button type="button" class="plain" data-act="del">${ico('trash','sm')} 지우기</button><button type="button" class="wine" data-act="edit">${ico('edit','sm')} 고치기</button></div>`;
+<div class="rfoot"><button type="button" class="plain" data-act="del">${ico('trash','sm')} 지우기</button><button type="button" class="plain" data-act="again">같은 원고로 새 기록</button><button type="button" class="wine" data-act="edit">${ico('edit','sm')} 고치기</button></div>`;
  const d=$('#rd');if(!d.open)d.showModal();$('.sheet',d).scrollTop=0;
  loadBody(id).then(b=>{if(rdId!==id)return;const ps=bodyParas(s,b);let v=0;
   $('#rdText').innerHTML=ps.length?ps.map(p=>{if(isHead(p))return `<h4 class="pt2">${esc(p)}</h4>`;const k=++v;return `<p>${k>1?`<sup>${k}</sup>`:''}${esc(p).replace(/\n/g,'<br>')}</p>`}).join(''):`<p class="muted">적어 둔 원고 본문이 없습니다.${s.pdf?' PDF 원본을 열어 보세요.':''}</p>`}).catch(e=>{if(rdId===id)$('#rdText').innerHTML=`<p class="muted">원고를 불러오지 못했습니다. ${esc(errMsg(e))}</p>`});
@@ -1226,7 +1293,10 @@ function draft(noBody){return{title:F.title.value,ref:F.ref.value,date:F.date.va
 function setSvc(v){F.svc.value=v||'';if(v&&F.svc.value!==v){const o=document.createElement('option');o.textContent=v;F.svc.append(o);F.svc.value=v}}
 function setChips(aud,wx){$$('#audChips input').forEach(i=>i.checked=aud.includes(i.value));F.audx.value=aud.filter(a=>!AUD.includes(a)).join(', ');($$('#wxChips input').find(i=>i.value===(wx||''))||$('#wxChips input')).checked=true}
 function edStatus(m,err){const s=$('#edStat');s.textContent=m||'';s.classList.toggle('err',!!err)}
-function prog(m,f,err){$('#fbStat').textContent=m;$('#fbStat').classList.toggle('err',!!err);$('#fbProg').style.width=Math.round((f||0)*100)+'%'}
+function prog(m,f,err){$('#fbStat').textContent=m;$('#fbStat').classList.toggle('err',!!err);$('#fbProg').style.width=Math.round((f||0)*100)+'%';$('#fbProg').parentElement.hidden=!m||!!err}
+/* a few words under the date: was it read from the manuscript, or is it still to be chosen? */
+function dateSay(m,err){const h=$('#dateH');h.textContent=m||'';h.hidden=!m;h.classList.toggle('err',!!err)}
+const ONLYPDF='PDF 파일만 올릴 수 있습니다. 한글(HWP)이나 Word 원고는 PDF로 저장해서 올려 주세요.';
 function bodyInfo(){const v=F.body.value.trim();$('#bodyInfo').textContent=v?`${v.replace(/\s/g,'').length.toLocaleString('ko-KR')}자 · 문단 ${v.split(/\n{2,}/).filter(x=>x.trim()).length}개`:''}
 function renderFileBox(){
  const has=ed.file||(!ed.removePdf&&ed.pdf);
@@ -1241,16 +1311,18 @@ function dupCheck(){
  const b=bookOf(F.ref.value),ch=chOf(F.ref.value),box=$('#dup');
  const hits=b?sorted.filter(s=>s.id!==ed.id&&s.book===b.n&&(ch==null||s.ch===ch)).reverse():[];
  box.hidden=!hits.length;if(!hits.length)return;
- box.innerHTML=`${ico('info')}<span>같은 본문(${esc(b.n)}${ch!=null?' '+ch+'장':''})으로 ${hits.length}번 설교했습니다 — ${hits.slice(0,3).map(s=>`${s.date.replaceAll('-','.')}${s.place?' '+esc(s.place):''}`).join(', ')}${hits.length>3?' 외':''}</span>`;
+ box.innerHTML=`${ico('info')}<span>같은 본문(${esc(b.n)}${ch!=null?' '+ch+(b.n==='시편'?'편':'장'):''})으로 ${hits.length}번 설교했습니다 — ${hits.slice(0,3).map(s=>`${s.date.replaceAll('-','.')}${s.place?' '+esc(s.place):''}`).join(', ')}${hits.length>3?' 외':''}</span>`;
 }
+/* s: the record to change · o.file: a PDF for a new record · o.from, o.body: a sermon preached again; a new record starts with its title, passage, manuscript and PDF (the PDF is stored once and serves both) */
 function openEditor(s,o={}){
- ed={open:true,id:s?s.id:null,prev:s||null,file:null,aid:null,kept:false,pdf:s?s.pdf:null,removePdf:false,ex:null,tok:null,dateTouched:!!s||!!o.date,bodyEdited:false,bodyLoading:false,bodyFailed:false,busy:false};
- F.title.value=s?s.title:'';F.ref.value=s?s.ref:'';F.date.value=s?s.date:(o.date||sel);F.time.value=s?s.time:'';setSvc(s?s.service:'');
+ const c=s||o.from||null;
+ ed={open:true,id:s?s.id:null,prev:s||null,file:null,aid:null,kept:false,pdf:c?c.pdf:null,removePdf:false,ex:null,tok:null,dateTouched:!!c||!!o.date,bodyEdited:false,bodyLoading:false,bodyFailed:false,busy:false};
+ F.title.value=c?c.title:'';F.ref.value=c?c.ref:'';F.date.value=s?s.date:(o.date||(c?todayS():sel));F.time.value=s?s.time:'';setSvc(s?s.service:'');
  F.place.value=s?s.place:'';F.att.value=s&&s.att!=null?s.att:'';F.temp.value=s&&s.temp!=null?s.temp:'';F.notes.value=s?s.notes:'';
  setChips(s?s.aud:[],s?s.wx:'');
- F.body.value='';F.wmode.value=s?s.wmode:'text';F.mode.value='para';F.mode.dataset.v='para';$('#modeL').hidden=true;
+ F.body.value=o.body||'';F.wmode.value=c?c.wmode:'text';F.mode.value='para';F.mode.dataset.v='para';$('#modeL').hidden=true;
  $('#edT').textContent=s?'설교 기록 고치기':'새 설교 기록';$('#edQ').textContent=qTotal>1?`PDF ${qIndex} / ${qTotal}`:'';
- edStatus('');renderFileBox();dupCheck();bodyInfo();
+ edStatus('');dateSay(o.from?'다시 설교한 날짜를 골라 주세요.':'');renderFileBox();dupCheck();bodyInfo();
  if(s&&!o.draft){ed.bodyLoading=true;const me=ed;loadBody(s.id).then(b=>{me.bodyLoading=false;if(ed!==me)return;if(!ed.bodyEdited&&!F.body.value){F.body.value=b;bodyInfo()}}).catch(()=>{me.bodyLoading=false;me.bodyFailed=true;if(ed===me)edStatus('원고를 불러오지 못했습니다. 원고를 고치지 않으면 보관된 원고가 그대로 남습니다.',true)})}
  ed.base=JSON.stringify(draft(true));
  const d=$('#ed');if(!d.open)d.showModal();$('#edForm').scrollTop=0;
@@ -1263,7 +1335,7 @@ const edDirty=()=>!!(ed.file||ed.removePdf||ed.bodyEdited||JSON.stringify(draft(
 function draftSoon(){clearTimeout(draftT);draftT=setTimeout(draftNow,900)}
 async function draftNow(force){
  clearTimeout(draftT);if(!loaded||!ed.open||ed.busy||locked||memOnly||!edDirty())return;
- const me=ed,d={...draft(),id:ed.id,base:ed.prev?ed.prev.at:0,bodyLoaded:!ed.bodyLoading&&!ed.bodyFailed,pdf:ed.file&&ed.kept?{id:ed.aid,name:ed.file.name,size:ed.file.size}:null,noPdf:ed.removePdf,when:Date.now()};
+ const me=ed,d={...draft(),id:ed.id,base:ed.prev?ed.prev.at:0,bodyLoaded:!ed.bodyLoading&&!ed.bodyFailed,pdf:ed.file&&ed.kept?{id:ed.aid,name:ed.file.name,size:ed.file.size}:null,share:!ed.prev&&!ed.file&&!ed.removePdf&&ed.pdf||null,noPdf:ed.removePdf,when:Date.now()};
  if(force===true)K.set('draft',d);   // known at once, written a moment later
  try{await lockW(async()=>{if(force===true||(ed===me&&ed.open&&!ed.busy))await setK('draft',d)})}catch(_){}
 }
@@ -1276,7 +1348,7 @@ async function resumeDraft(){
  const d=K.get('draft');if(!d)return;$('#draftBar').hidden=true;
  const g=d.id&&G.get(d.id);let s=d.id&&S.get(d.id)||(g&&g.doc?norm(d.id,{...g.doc,at:g.at,hist:g.hist,was:g.was}):null);
  if(s&&d.base>0&&d.base!==s.at)s={...s,at:d.base,hist:s.hist.filter(x=>x<d.base)};   // changed on another device since: saving then keeps both
- openEditor(s,{draft:true});
+ openEditor(s,{draft:true});if(!s&&d.share)ed.pdf=d.share;
  F.title.value=d.title||'';F.ref.value=d.ref||'';F.date.value=d.date||sel;F.time.value=d.time||'';setSvc(d.svc);F.place.value=d.place||'';F.att.value=d.att||'';F.temp.value=d.temp||'';F.notes.value=d.notes||'';F.audx.value='';
  setChips([...(d.aud||[]),...String(d.audx||'').split(/[,，]/).map(x=>x.trim()).filter(Boolean)],d.wx);
  ed.dateTouched=true;ed.removePdf=!!d.noPdf&&!!ed.pdf;
@@ -1296,6 +1368,9 @@ async function compose(s,o){
  if(await elsewhere())return;
  if(await fresh())openEditor(s,o);
 }
+async function anew(s){
+ try{const body=await loadBody(s.id);$('#rd').close();await compose(null,{from:s,body})}catch(e){toast(errMsg(e))}
+}
 async function closeEd(){
  if(ed.busy)return;
  if(edDirty()&&!await ask('저장하지 않은 내용을 버릴까요?','버리기'))return;
@@ -1304,7 +1379,7 @@ async function closeEd(){
  qTotal=0;
 }
 async function takeFile(file,aid){
- if(!isPdf(file))return edStatus('PDF 파일만 올릴 수 있습니다.',true);
+ if(!isPdf(file))return edStatus(ONLYPDF,true);
  if(file.size>MAXPDF)return edStatus('100MB가 넘는 PDF는 보관할 수 없습니다.',true);
  edStatus('');const me=ed;ed.file=file;ed.aid=aid||newId('p');ed.kept=!!aid;ed.removePdf=false;ed.ex=null;renderFileBox();
  const tok=ed.tok={},id=ed.aid,mine=()=>ed===me&&ed.tok===tok;prog('PDF를 여는 중…',.03);
@@ -1322,14 +1397,14 @@ async function takeFile(file,aid){
   if(res.chars<30){F.wmode.value='image';prog(`${res.numPages}쪽 · 글자를 찾지 못했습니다(스캔한 PDF일 수 있습니다). Word에는 각 쪽을 그림으로 넣습니다.`,1)}
   else prog(`${res.numPages}쪽 · ${res.chars.toLocaleString('ko-KR')}자를 읽었습니다`,1);
   guess(text,file.name);bodyInfo();dupCheck();
- }catch(e){if(mine())prog('PDF에서 글자를 읽지 못했습니다. 원본은 그대로 보관할 수 있습니다. ('+errMsg(e)+')',0,true)}
+ }catch(e){if(mine()){prog('PDF에서 글자를 읽지 못했습니다. 원본은 그대로 보관할 수 있습니다. ('+errMsg(e)+')',0,true);guess('',file.name)}}
 }
 function guess(text,fname){
  const lines=String(text).split(/\n+/).map(s=>s.trim()).filter(Boolean).slice(0,18);
- if(!F.title.value.trim()){const c=lines.find(l=>l.length>=2&&l.length<=40&&!/본\s*문|설교자|일\s*시|날\s*짜|^\d{4}|^\d+\s*$/.test(l)&&!REF_RE.test(l));F.title.value=(c||String(fname).replace(/\.pdf$/i,'').replace(/^[\d.\-_\s년월일()]+/,'').trim()).slice(0,120)}
+ if(!F.title.value.trim()){const c=lines.find(l=>l.length>=2&&l.length<=40&&!/본\s*문|설교자|일\s*시|날\s*짜|^\d{4}|^\d+\s*$/.test(l)&&!onlyRef(l));F.title.value=(c||String(fname).replace(/\.pdf$/i,'').replace(/^[\d.\-_\s년월일()]+/,'').trim()).slice(0,120)}
  if(!F.ref.value.trim()){const bl=lines.find(l=>/본\s*문/.test(l));let r=bl?bl.replace(/.*본\s*문\s*[:：]?\s*/,'').trim():'';if(!r||!bookOf(r)){const m=lines.join(' ').match(REF_RE);r=m?m[0]:r}if(r)F.ref.value=r.slice(0,80)}
- if(!ed.dateTouched){const src=fname+' '+lines.join(' '),m=src.match(/(20\d{2})\s*[.\-_\/년]\s*(\d{1,2})\s*[.\-_\/월]\s*(\d{1,2})/)||String(fname).match(/(20\d{2})(\d{2})(\d{2})/);
-  if(m){const d=new Date(+m[1],+m[2]-1,+m[3]);if(d.getMonth()===+m[2]-1&&d.getDate()===+m[3])F.date.value=ymd(d)}}
+ if(!ed.dateTouched){const k=dayIn(fname,lines.join(' '));if(k)F.date.value=k;
+  dateSay(k?'원고에서 찾은 날짜입니다. 맞는지 확인해 주세요.':'원고에서 날짜를 찾지 못했습니다. 설교한 날짜를 골라 주세요.',!k)}
 }
 async function saveSermon(e){
  e.preventDefault();if(ed.busy)return;
@@ -1366,7 +1441,7 @@ async function saveSermon(e){
  finally{ed.busy=false;$('#edSave').disabled=false}
 }
 async function startQueue(list){
- const pdfs=[...list].filter(isPdf);if(!pdfs.length)return toast('PDF 파일을 골라 주세요');
+ const pdfs=[...list].filter(isPdf);if(!pdfs.length)return toast(ONLYPDF,'닫기',()=>{});
  if(!loaded)return toast('기록을 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.');
  if(await elsewhere()||!await fresh())return;
  queue=pdfs.slice(1);qTotal=pdfs.length;qIndex=1;openEditor(null,{file:pdfs[0]});
@@ -1469,7 +1544,7 @@ async function makeDocx(s,body,imgs){
  const z=new window.JSZip(),RT='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
  z.file('[Content_Types].xml',XH+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>${imgs?'':'<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>'}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`);
  z.file('_rels/.rels',XH+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RT}officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`);
- z.file('docProps/core.xml',XH+`<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xe(s.title)}</dc:title><dc:subject>${xe(s.ref)}</dc:subject><dc:creator>설교 기록부</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().replace(/\.\d+Z$/,'Z')}</dcterms:created></cp:coreProperties>`);
+ z.file('docProps/core.xml',XH+`<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xe(s.title)}</dc:title><dc:subject>${xe(s.ref)}</dc:subject><dc:creator>설교기록노트</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().replace(/\.\d+Z$/,'Z')}</dcterms:created></cp:coreProperties>`);
  z.file('word/styles.xml',STYLES);
  if(!imgs)z.file('word/footer1.xml',FOOTER);
  z.file('word/_rels/document.xml.rels',XH+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rSty" Type="${RT}styles" Target="styles.xml"/>${imgs?imgs.map((_,i)=>`<Relationship Id="rImg${i+1}" Type="${RT}image" Target="media/p${i+1}.jpeg"/>`).join(''):`<Relationship Id="rFt" Type="${RT}footer" Target="footer1.xml"/>`}</Relationships>`);
@@ -1529,7 +1604,7 @@ async function unzip(file){
   return out;
  }};
 }
-const README=n=>`설교 기록부 백업\r\n\r\n만든 날: ${dlong(new Date())}\r\n설교 ${n}편\r\n\r\nPDF 폴더에는 원고 원본이, Word 폴더에는 Word로 바꾼 원고가 들어 있습니다. 이 앱이 없어도 열 수 있습니다.\r\n설교 목록.csv는 엑셀에서 열리는 목록입니다.\r\n\r\n기록을 앱으로 되살리려면 ${SITE} 에서 「백업」을 열고 「백업 파일 불러오기」로 이 압축 파일을 그대로 고르세요. 압축을 풀지 않아도 됩니다.\r\n「기록.json」은 앱이 읽는 파일이니 고치지 마세요.\r\n`;
+const README=n=>`설교기록노트 백업\r\n\r\n만든 날: ${dlong(new Date())}\r\n설교 ${n}편\r\n\r\nPDF 폴더에는 원고 원본이, Word 폴더에는 Word로 바꾼 원고가 들어 있습니다. 이 앱이 없어도 열 수 있습니다.\r\n설교 목록.csv는 엑셀에서 열리는 목록입니다.\r\n\r\n기록을 앱으로 되살리려면 ${SITE} 에서 「백업」을 열고 「백업 파일 불러오기」로 이 압축 파일을 그대로 고르세요. 압축을 풀지 않아도 됩니다.\r\n「기록.json」은 앱이 읽는 파일이니 고치지 마세요.\r\n`;
 let zipping=false;
 function zipSay(m,err){for(const s of[$('#zipStat'),$('#clStat')]){s.textContent=m||'';s.classList.toggle('err',!!err)}}
 async function zipBackup(){
@@ -1545,9 +1620,9 @@ async function zipBackup(){
    if(!r.gone)try{z.add(free('Word/'+wordName(r.doc)),new Uint8Array(await(await buildDocx({...r.doc,id})).arrayBuffer()))}catch(_){noW++}
   }
   z.add('설교 목록.csv',TE.encode(csvText()));z.add('읽어 주세요.txt',TE.encode('\ufeff'+README(S.size)));
-  z.add('기록.json',TE.encode(JSON.stringify({app:APP,v:2,made:new Date().toISOString(),recs,pdfs})));
+  z.add('기록.json',TE.encode(JSON.stringify({app:KIND,v:2,made:new Date().toISOString(),recs,pdfs})));
   const f=z.done();zipSay('');
-  if(await saveFiles([[`설교기록부 백업 ${todayS()}.zip`,f]])){
+  if(await saveFiles([[`설교기록노트 백업 ${todayS()}.zip`,f]])){
    await setK('filebk',{last:Date.now(),seen});
    zipSay(`설교 ${S.size}편을 묶었습니다. (${fsize(f.size)}) ${PC?'받은 파일을 USB나 다른 컴퓨터에도 옮겨 두세요.':'드라이브나 다른 기기에도 옮겨 두세요.'}${lost?` PDF ${lost}개는 이 기기에 없어 빠졌습니다.`:''}${noW?` Word ${noW}개는 만들지 못했습니다.`:''}`,lost);
   }
@@ -1555,14 +1630,14 @@ async function zipBackup(){
  finally{zipping=false;$('#zipBtn').disabled=$('#impBtn').disabled=false;paintBackup()}
 }
 /* a record from the earlier Claude edition (its backup had no versions and no PDFs) */
-const oldRec=s=>s&&typeof s==='object'?{app:APP,id:typeof s.id==='string'&&IDRE.test(s.id)?s.id:newId('s'),at:Date.parse(s.updatedAt||s.createdAt)||Date.now(),gone:0,doc:{...s,pdf:null},body:s.body}:null;
+const oldRec=s=>s&&typeof s==='object'?{app:KIND,id:typeof s.id==='string'&&IDRE.test(s.id)?s.id:newId('s'),at:Date.parse(s.updatedAt||s.createdAt)||Date.now(),gone:0,doc:{...s,pdf:null},body:s.body}:null;
 async function importFile(file){
  if(zipping)return;zipping=true;$('#zipBtn').disabled=$('#impBtn').disabled=true;zipSay('백업 파일을 여는 중…');
  try{
-  let data=null,z=null;const mine=t=>{try{const d=JSON.parse(t);return d&&d.app===APP?d:null}catch(_){return null}};
+  let data=null,z=null;const mine=t=>{try{const d=JSON.parse(t);return d&&d.app===KIND?d:null}catch(_){return null}};
   if(/\.json$/i.test(file.name))data=mine(await file.text());
   else{z=await unzip(file);for(const x of z.list)if(/\.json$/i.test(x.name)&&(data=mine(TD.decode(await z.read(x)))))break}
-  if(!data)throw new Error('설교 기록부에서 만든 백업 파일이 아닙니다.');
+  if(!data)throw new Error('설교기록노트에서 만든 백업 파일이 아닙니다.');
   const raw=Array.isArray(data.recs)?data.recs:Array.isArray(data.sermons)?data.sermons.map(oldRec):[],recs=[];let bad=0,add=0,upd=0,got=0,i=0;
   for(const x of raw)try{recs.push(check(x,x.id))}catch(_){bad++}
   const dead=recs.filter(r=>!r.gone&&G.has(r.id)).length;
@@ -1611,7 +1686,7 @@ async function renderUsage(){
    구글 드라이브, 내 서버 and 컴퓨터 폴더 share one engine; each of them only lists, reads, writes and drops files.
    Versions are compared by their history, so what was written on several devices is put together and never laid over each other.
    A PDF leaves a backup only when the sermon it belonged to has given it up (was); something merely missing here is never a reason to delete. */
-const ROOT='설교 기록부 백업',DIRS={s:'기록',p:'PDF',w:'Word'};
+const ROOT='설교기록노트 백업',ROOT0='설교 기록부 백업',DIRS={s:'기록',p:'PDF',w:'Word'};
 const code=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36).padStart(8,'0').slice(-8)};
 const WAY={},B={google:{},server:{},folder:{}},STOP=new Set(['auth','tap','net','full']);   // STOP: errors that end the whole run
 const cfg=id=>K.get(id)||null,linked=()=>Object.values(WAY).filter(A=>cfg(A.id));
@@ -1739,14 +1814,15 @@ WAY.google={id:'google',name:'구글 드라이브',net:true,par:4,tap:'구글 �
  async list(){
   const all=[];let p='';
   do{const r=await(await gd('/drive/v3/files?'+new URLSearchParams({q:"appProperties has { key='rec' and value='1' } and trashed=false",pageSize:'1000',orderBy:'createdTime',fields:'nextPageToken,files(id,name,appProperties)',...(p?{pageToken:p}:{})}))).json();all.push(...(r.files||[]));p=r.nextPageToken||''}while(p);
-  const recs=new Map(),pdfs=new Map(),words=new Map();this.dir={};
+  const recs=new Map(),pdfs=new Map(),words=new Map();this.dir={};let old='';
   for(const f of all){
    const a=f.appProperties||{},x={ref:f.id,n:f.name};
-   if(a.k==='d'){this.dir[a.id]=this.dir[a.id]||f.id}
+   if(a.k==='d'){if(!this.dir[a.id]){this.dir[a.id]=f.id;if(a.id==='root'&&f.name===ROOT0)old=f.id}}
    else if(a.k==='s'){if(+a.at>0){if(!recs.has(a.id))recs.set(a.id,[]);recs.get(a.id).push({...x,at:+a.at})}}
    else if(a.k==='p'){if(!pdfs.has(a.id))pdfs.set(a.id,x)}
    else if(a.k==='w'){if(!words.has(a.id))words.set(a.id,x)}
   }
+  if(old)try{await gd('/drive/v3/files/'+old+'?fields=id',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:ROOT})})}catch(_){}   // the folder follows the app's new name; what is in it stays as it is
   return{recs,pdfs,words};
  },
  folder(k,name,up){
@@ -1875,7 +1951,7 @@ WAY.folder={id:'folder',name:'컴퓨터 폴더',par:3,tap:'폴더를 쓰려면 �
  async ready(){const c=cfg('folder');if(!c||!c.h)return false;const ok=await c.h.queryPermission({mode:'readwrite'})==='granted';B.folder.need=!ok;return ok},
  async list(){
   const h=cfg('folder').h,recs=new Map(),pdfs=new Map(),words=new Map(),D=this.D={};let m;
-  try{const r=h.name===ROOT?h:await h.getDirectoryHandle(ROOT,{create:true});for(const k in DIRS)D[k]=await r.getDirectoryHandle(DIRS[k],{create:true});this.root=r}
+  try{const at=(n,o)=>h.getDirectoryHandle(n,o),r=h.name===ROOT||h.name===ROOT0?h:await at(ROOT).catch(()=>at(ROOT0)).catch(()=>at(ROOT,{create:true}));/* a backup begun under the app's earlier name goes on in its folder */for(const k in DIRS)D[k]=await r.getDirectoryHandle(DIRS[k],{create:true});this.root=r}
   catch(e){throw oops(e&&e.name==='NotFoundError'?'백업 폴더를 찾지 못했습니다. 폴더를 옮겼거나 USB를 뺐으면 다시 연결하거나 폴더를 다시 골라 주세요.':'폴더를 열지 못했습니다. 다른 폴더를 골라 주세요.','net')}
   for await(const[n,f]of D.s.entries())if(f.kind==='file'&&(m=n.match(/^([A-Za-z0-9_-]{1,64})~(\d{1,16})\.json$/))){if(!recs.has(m[1]))recs.set(m[1],[]);recs.get(m[1]).push({n,h:f,dir:D.s,at:+m[2]})}
   for await(const[n,f]of D.p.entries())if(f.kind==='file'&&(m=n.match(/\[([0-9a-z]{8})\]\.pdf$/i)))pdfs.set(m[1],{n,h:f,dir:D.p});
@@ -1929,8 +2005,8 @@ function paintWays(){
  const mark=(id,tap)=>B[id].err&&B[id].kind!=='tap'&&B[id].kind!=='net'?{st:'확인 필요',cls:'r'}:tap&&pending(cfg(id))?{st:'눌러서 백업',cls:'r'}:{st:'연결됨',cls:'g'};
  const g=cfg('google'),gt=!gOk();
  if(!GID)card('google',{off:1,st:'준비 중',tx:'구글 계정으로 바로 연결하는 기능을 준비하고 있습니다. 지금 드라이브에 두시려면, 휴대폰은 아래 「백업 파일 받기」로 받은 파일을 드라이브에 올리고 컴퓨터는 「컴퓨터 폴더」에서 구글 드라이브 폴더를 고르세요.',b:{'[data-do=google-on]':false,'[data-see]':false,'[data-do=google-off]':false}});
- else if(!g)card('google',{tx:'내 구글 드라이브에 「설교 기록부 백업」 폴더를 만들어 기록과 PDF·Word를 넣어 둡니다. 이 앱은 스스로 만든 파일만 볼 수 있고, 드라이브의 다른 파일은 볼 수 없습니다.'+(IOS&&APPWIN?' 아이폰에서 구글 화면이 막히면 「백업 파일」을 써 주세요.':''),b:{'[data-do=google-on]':'구글 계정 연결','[data-see]':false,'[data-do=google-off]':false}});
- else{card('google',{...mark('google',gt),tx:`${g.mail?g.mail+' 계정의':'내'} 드라이브 「설교 기록부 백업」 폴더에 저장합니다. 로그인은 한 시간쯤 이어지고, 그 뒤에는 저장할 때 나오는 「구글에 백업」을 한 번 눌러 주세요.`,b:{'[data-do=google-on]':gt?'구글에 백업':false,'[data-see]':true,'[data-do=google-off]':true}});$('[data-see]').href=WAY.google.dir.root?'https://drive.google.com/drive/folders/'+encodeURIComponent(WAY.google.dir.root):'https://drive.google.com/'}
+ else if(!g)card('google',{tx:'내 구글 드라이브에 「설교기록노트 백업」 폴더를 만들어 기록과 PDF·Word를 넣어 둡니다. 이 앱은 스스로 만든 파일만 볼 수 있고, 드라이브의 다른 파일은 볼 수 없습니다.'+(IOS&&APPWIN?' 아이폰에서 구글 화면이 막히면 「백업 파일」을 써 주세요.':''),b:{'[data-do=google-on]':'구글 계정 연결','[data-see]':false,'[data-do=google-off]':false}});
+ else{card('google',{...mark('google',gt),tx:`${g.mail?g.mail+' 계정의':'내'} 드라이브 「설교기록노트 백업」 폴더에 저장합니다. 로그인은 한 시간쯤 이어지고, 그 뒤에는 저장할 때 나오는 「구글에 백업」을 한 번 눌러 주세요.`,b:{'[data-do=google-on]':gt?'구글에 백업':false,'[data-see]':true,'[data-do=google-off]':true}});$('[data-see]').href=WAY.google.dir.root?'https://drive.google.com/drive/folders/'+encodeURIComponent(WAY.google.dir.root):'https://drive.google.com/'}
  const s=cfg('server');$('#srvOff').hidden=!!s;$('#srvOn').hidden=!s;if(!s)$('#srvKeyV').hidden=true;
  card('server',s?{...mark('server'),tx:`${s.url.replace(/^https?:\/\//,'')} 에 저장합니다. 기록을 저장할 때마다 저절로 백업합니다. Word는 앱에서 언제든 다시 만들 수 있어 기록과 PDF만 보냅니다.`}:{tx:'웹호스팅이나 NAS가 있으면 내 서버에 바로 저장합니다. 파일 하나를 올리면 준비가 끝나고, 그 뒤로는 저절로 백업합니다.'});
  const f=cfg('folder');
@@ -1965,9 +2041,9 @@ function savedToast(m){
 
 /* ---------- install, updates, telling others ---------- */
 let bip=null,installed=APPWIN;
-const HOW=IOS?{t:'홈 화면에 추가하기',h:`<ol class="steps"><li>이 화면을 <b>사파리</b>로 엽니다.</li><li>아래쪽(아이패드는 위쪽)의 <b>공유</b> 버튼(네모에서 화살표가 위로 나온 모양)을 누릅니다.</li><li>목록을 내려 <b>「홈 화면에 추가」</b>를 누르고 <b>「추가」</b>를 누릅니다.</li><li>홈 화면에 생긴 「설교 기록부」로 엽니다.</li></ol><p class="hint"><b>먼저 추가하고 나서 기록을 시작하세요.</b> 사파리에서 적은 기록은 홈 화면 앱으로 옮겨지지 않습니다. 이미 적으셨으면 「백업」에서 백업 파일을 받아 홈 화면 앱에서 불러오세요.</p>`}
+const HOW=IOS?{t:'홈 화면에 추가하기',h:`<ol class="steps"><li>이 화면을 <b>사파리</b>로 엽니다.</li><li>아래쪽(아이패드는 위쪽)의 <b>공유</b> 버튼(네모에서 화살표가 위로 나온 모양)을 누릅니다.</li><li>목록을 내려 <b>「홈 화면에 추가」</b>를 누르고 <b>「추가」</b>를 누릅니다.</li><li>홈 화면에 생긴 「설교기록노트」로 엽니다.</li></ol><p class="hint"><b>먼저 추가하고 나서 기록을 시작하세요.</b> 사파리에서 적은 기록은 홈 화면 앱으로 옮겨지지 않습니다. 이미 적으셨으면 「백업」에서 백업 파일을 받아 홈 화면 앱에서 불러오세요.</p>`}
  :ANDROID?{t:'휴대폰에 설치하기',h:`<ol class="steps"><li>이 화면을 <b>크롬</b>이나 삼성 인터넷으로 엽니다.</li><li>오른쪽 위나 아래의 메뉴(⋮ 또는 ≡)를 누릅니다.</li><li><b>「앱 설치」</b>나 <b>「홈 화면에 추가」</b>를 누릅니다.</li></ol>`}
- :{t:'컴퓨터에 설치하기',h:`<ol class="steps"><li>이 화면을 <b>크롬</b>이나 <b>엣지</b>로 엽니다.</li><li>주소창 오른쪽 끝의 <b>설치</b> 아이콘을 누릅니다. 아이콘이 없으면 메뉴에서 「앱」이나 「설치」를 찾으세요.</li><li>시작 메뉴와 바탕 화면에 「설교 기록부」가 생깁니다.</li></ol><p class="hint">맥의 사파리는 「파일」 메뉴의 「Dock에 추가」로 설치합니다.</p>`};
+ :{t:'컴퓨터에 설치하기',h:`<ol class="steps"><li>이 화면을 <b>크롬</b>이나 <b>엣지</b>로 엽니다.</li><li>주소창 오른쪽 끝의 <b>설치</b> 아이콘을 누릅니다. 아이콘이 없으면 메뉴에서 「앱」이나 「설치」를 찾으세요.</li><li>시작 메뉴와 바탕 화면에 「설교기록노트」가 생깁니다.</li></ol><p class="hint">맥의 사파리는 「파일」 메뉴의 「Dock에 추가」로 설치합니다.</p>`};
 function paintInstall(){
  for(const b of[$('#instBtn'),$('#instBtn2')]){b.hidden=installed;b.textContent=bip||!IOS?'앱으로 설치':'홈 화면에 추가'}
  $('#instTx').textContent=installed?'지금 앱으로 쓰고 있습니다. 인터넷이 없어도 열립니다.':'휴대폰·태블릿·PC에 설치하면 아이콘으로 바로 열고, 인터넷이 없어도 쓸 수 있습니다.';
@@ -1977,7 +2053,7 @@ async function install(){
  $('#igT').textContent=HOW.t;$('#igIn').innerHTML=HOW.h;$('#ig').showModal();
 }
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;installed=false;paintInstall()});
-addEventListener('appinstalled',()=>{bip=null;installed=true;paintInstall();toast('설치했습니다. 이제 「설교 기록부」 아이콘으로 여세요.')});
+addEventListener('appinstalled',()=>{bip=null;installed=true;paintInstall();toast('설치했습니다. 이제 「설교기록노트」 아이콘으로 여세요.')});
 /* KakaoTalk and other apps open links in a small window of their own, where nothing can be installed and files can't be saved */
 const LINE=/\bLine\//i.test(UA),CANOUT=INAPP==='kakao'||LINE||ANDROID,OUTTO=IOS?'사파리로':'크롬이나 삼성 인터넷으로',OUTB=IOS?'사파리로 열기':'다른 브라우저로 열기';
 function outOfApp(){
@@ -2016,6 +2092,7 @@ function setupSW(){
  sw.addEventListener('controllerchange',()=>{if(had&&going)location.reload()});
  $('#updGo').onclick=async()=>{await draftNow();going=true;$('#updBar').hidden=true;if(reg&&reg.waiting)reg.waiting.postMessage('skipWaiting');else location.reload()};
  $('#updNo').onclick=()=>{$('#updBar').hidden=true};
+ $('#nameOk').onclick=()=>{$('#nameBar').hidden=true;try{localStorage.setItem(NAMEK,'1')}catch(_){}};
  $('#updChk').onclick=async()=>{
   if(!reg)return toast('이 창에서는 확인할 수 없습니다. 앱을 닫았다가 다시 열어 주세요.');
   try{await reg.update();if(reg.waiting)show();else toast(reg.installing?'새 버전을 받고 있습니다. 잠시 뒤 알려 드립니다.':'지금 쓰시는 것이 최신 버전입니다.')}catch(_){toast('인터넷에 연결한 뒤 다시 눌러 주세요.')}
@@ -2023,7 +2100,7 @@ function setupSW(){
  addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&reg&&Date.now()-checked>36e5){checked=Date.now();reg.update().catch(()=>{})}});
 }
 async function tell(){
- const t='언제 어디서 설교했는지 달력에 기록하고, PDF 원고를 Word로 바꿔 함께 보관하는 「설교 기록부」입니다. 휴대폰·태블릿·PC에 설치해서 무료로 쓸 수 있습니다.';
+ const t='언제 어디서 설교했는지 달력에 기록하고, PDF 원고를 Word로 바꿔 함께 보관하는 「설교기록노트」입니다. 휴대폰·태블릿·PC에 설치해서 무료로 쓸 수 있습니다.';
  if(!PC&&navigator.share)try{await navigator.share({title:APP,text:t,url:SITE});return}catch(e){if(e&&e.name==='AbortError')return}
  toast(await copyText(t+'\n'+SITE)?'소개 글과 주소를 복사했습니다. 카카오톡 대화창에 붙여 넣으세요.':'주소를 복사하지 못했습니다. '+SITE);
 }
@@ -2044,7 +2121,11 @@ function bind(){
  $('#dayList').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)return openReader(c.dataset.id);const a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act==='pdfs')$('#multiPdf').click();else if(a.dataset.act==='bring')goTo('backup');else compose(null,{date:sel})});
  $('#multiPdf').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)startQueue(fs)};
  $('#toc').addEventListener('click',e=>{const c=e.target.closest('.toc');if(c)openReader(c.dataset.id)});
- ['q','fy','fs','fa','fp'].forEach(id=>$('#'+id).addEventListener(id==='q'?'input':'change',()=>{shown=200;renderList()}));
+ ['q','fy','fs','fa','fp'].forEach(id=>$('#'+id).addEventListener(id==='q'?'input':'change',()=>{shown=200;if(id==='q')findSoon();renderList()}));
+ /* a finger swept sideways over the calendar turns the month (not from the very edge, where the phone itself goes back) */
+ let sw0=null;
+ $('#cal').addEventListener('touchstart',e=>{const t=e.touches[0];sw0=e.touches.length===1&&t.clientX>24&&t.clientX<innerWidth-24?[t.clientX,t.clientY,Date.now()]:null},{passive:true});
+ $('#cal').addEventListener('touchend',e=>{if(!sw0)return;const t=e.changedTouches[0],dx=t.clientX-sw0[0],dy=t.clientY-sw0[1],ms=Date.now()-sw0[2];sw0=null;if(ms<800&&Math.abs(dx)>56&&Math.abs(dx)>2*Math.abs(dy))moveM(dx<0?1:-1)},{passive:true});
  $('#moreBtn').onclick=()=>{shown+=200;renderList()};
  $('#csvBtn').onclick=async()=>{const st=$('#expStat');st.textContent='';try{await saveFiles([[`설교 목록 ${todayS()}.csv`,new Blob([csvText()],{type:'text/csv'})]])}catch(e){st.textContent=errMsg(e)}};
  $('#goneL').addEventListener('click',async e=>{
@@ -2058,11 +2139,11 @@ function bind(){
 
  /* reader */
  $('#rdIn').addEventListener('click',e=>{const d=e.target.closest('[data-dl]');if(d)return dl(d.dataset.dl);const o=e.target.closest('[data-open]');if(o)return openReader(o.dataset.open);const a=e.target.closest('[data-act]');if(!a)return;const s=S.get(rdId);
-  if(a.dataset.act==='view')openPdf(s);else if(a.dataset.act==='edit'){$('#rd').close();compose(s)}else removeSermon(rdId)});
+  if(a.dataset.act==='view')openPdf(s);else if(a.dataset.act==='edit'){$('#rd').close();compose(s)}else if(a.dataset.act==='again')anew(s);else removeSermon(rdId)});
  $('#rd').addEventListener('click',e=>{if(e.target===$('#rd'))$('#rd').close()});
- $('#rd').addEventListener('close',()=>{rdId=null});
+ $('#rd').addEventListener('close',()=>{if(!$('#rd').open)rdId=null});   // the browser tells of a closed window a little late: by then another sermon may be open
  document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)c.closest('dialog').close()});
- $('#pv').addEventListener('close',closePages);
+ $('#pv').addEventListener('close',()=>{if(!$('#pv').open)closePages()});
  $('#pvDl').onclick=()=>{if(pvFile)saveFiles([pvFile]).catch(e=>toast(errMsg(e)))};
 
  /* editor */
@@ -2071,12 +2152,12 @@ function bind(){
  $('#drop').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===$('#drop')){e.preventDefault();pickPdf()}});
  $('#drop').addEventListener('dragover',e=>{e.preventDefault();$('#drop').classList.add('over')});
  $('#drop').addEventListener('dragleave',()=>$('#drop').classList.remove('over'));
- $('#drop').addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();$('#drop').classList.remove('over');const fs=[...e.dataTransfer.files].filter(isPdf);if(!fs.length)return edStatus('PDF 파일만 올릴 수 있습니다.',true);takeFile(fs[0]);if(fs.length>1){queue.push(...fs.slice(1));qTotal=qTotal||1;qTotal+=fs.length-1;$('#edQ').textContent=`PDF ${qIndex||1} / ${qTotal}`}});
- $('#f-pdf').onchange=e=>{const fs=[...e.target.files].filter(isPdf);e.target.value='';if(!fs.length)return;takeFile(fs[0]);if(fs.length>1){queue.push(...fs.slice(1));qIndex=qIndex||1;qTotal=Math.max(qTotal,1)+fs.length-1;$('#edQ').textContent=`PDF ${qIndex} / ${qTotal}`}};
+ $('#drop').addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();$('#drop').classList.remove('over');const fs=[...e.dataTransfer.files].filter(isPdf);if(!fs.length)return edStatus(ONLYPDF,true);takeFile(fs[0]);if(fs.length>1){queue.push(...fs.slice(1));qTotal=qTotal||1;qTotal+=fs.length-1;$('#edQ').textContent=`PDF ${qIndex||1} / ${qTotal}`}});
+ $('#f-pdf').onchange=e=>{const n=e.target.files.length,fs=[...e.target.files].filter(isPdf);e.target.value='';if(!fs.length){if(n)edStatus(ONLYPDF,true);return}takeFile(fs[0]);if(fs.length>1){queue.push(...fs.slice(1));qIndex=qIndex||1;qTotal=Math.max(qTotal,1)+fs.length-1;$('#edQ').textContent=`PDF ${qIndex} / ${qTotal}`}};
  $('#fbChange').onclick=pickPdf;
  $('#fbRemove').onclick=()=>{ed.tok=null;if(ed.file){ed.file=null;ed.aid=null;ed.ex=null;$('#modeL').hidden=true}else ed.removePdf=true;renderFileBox();draftSoon()};
  F.ref.addEventListener('input',dupCheck);
- F.date.addEventListener('input',()=>{ed.dateTouched=true});
+ F.date.addEventListener('input',()=>{ed.dateTouched=true;dateSay('')});
  F.body.addEventListener('input',()=>{ed.bodyEdited=true;bodyInfo()});
  F.mode.addEventListener('change',async()=>{if(!ed.ex)return;if(ed.bodyEdited&&!await ask('직접 고친 원고가 PDF에서 다시 읽은 내용으로 바뀝니다. 계속할까요?','바꾸기')){F.mode.value=F.mode.dataset.v;return}F.mode.dataset.v=F.mode.value;F.body.value=layout(ed.ex.pages,F.mode.value);ed.bodyEdited=false;bodyInfo()});
  $('#edForm').addEventListener('submit',saveSermon);
@@ -2137,14 +2218,14 @@ function bind(){
  addEventListener('dragenter',e=>{if(!hasFiles(e)||document.querySelector('dialog[open]'))return;dragN++;$('#dropov').hidden=false});
  addEventListener('dragleave',()=>{if(dragN&&--dragN<=0){dragN=0;$('#dropov').hidden=true}});
  addEventListener('dragover',e=>{if(hasFiles(e))e.preventDefault()});
- addEventListener('drop',e=>{dragN=0;$('#dropov').hidden=true;if(!hasFiles(e))return;e.preventDefault();if(document.querySelector('dialog[open]'))return;const all=[...e.dataTransfer.files],fs=all.filter(isPdf);if(fs.length)startQueue(fs);else if(all.length===1&&/\.(zip|json)$/i.test(all[0].name)){goTo('backup');importFile(all[0])}else toast('PDF 파일만 올릴 수 있습니다')});
+ addEventListener('drop',e=>{dragN=0;$('#dropov').hidden=true;if(!hasFiles(e))return;e.preventDefault();if(document.querySelector('dialog[open]'))return;const all=[...e.dataTransfer.files],fs=all.filter(isPdf);if(fs.length)startQueue(fs);else if(all.length===1&&/\.(zip|json)$/i.test(all[0].name)){goTo('backup');importFile(all[0])}else toast(ONLYPDF,'닫기',()=>{})});
 
  /* the phone may close the app any time it is out of sight: keep what is being written; on the way back look for news */
  addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='hidden')return draftNow();
-  reload();if(Date.now()-statusAt>3e5)checkStatus();if(linked().some(A=>Date.now()-(B[A.id].ran||0)>6e5))syncSoon(1500);
+  newDay();reload();if(Date.now()-statusAt>3e5)checkStatus();if(linked().some(A=>Date.now()-(B[A.id].ran||0)>6e5))syncSoon(1500);
  });
- addEventListener('pagehide',draftNow);
+ addEventListener('pagehide',draftNow);addEventListener('focus',newDay);setInterval(newDay,3e4);
  addEventListener('online',()=>{checkStatus();syncSoon(1000)});
  setInterval(()=>{if(document.visibilityState==='visible'){checkStatus();syncSoon(100)}},18e5);
  if(chan)chan.onmessage=()=>reload();
@@ -2158,9 +2239,9 @@ function bind(){
    one plate: the 문의 page its own, every other screen the one at the foot; that one is looked at. Stopping never writes or deletes any saved data.
    The 질문·후기 게시판 button beside each plate counts as part of the plate. */
 const CREDIT={seal:['프로그램','수정 문의'],name:'총신신대원 황성민 전도사',mail:'8282911a@naver.com',kakao:'카카오톡 친구 추가',kid:'8282911a',board:'질문·후기 게시판',
- copy:'이 프로그램의 저작권은 개발자에게 있습니다. 허락 없이 복제·수정·재배포하거나 개발자 표시를 지우거나 바꿀 수 없습니다. © 2026.12.22. 황성민. 버전 v5',
- sign:'© 2026.12.22. 황성민.',ver:'버전 v5'};
-CREDIT.href=`mailto:${CREDIT.mail}?subject=${encodeURIComponent('[설교 기록부] 문의')}`;
+ copy:'이 프로그램의 저작권은 개발자에게 있습니다. 허락 없이 복제·수정·재배포하거나 개발자 표시를 지우거나 바꿀 수 없습니다. © 2026.12.22. 황성민. 버전 v6',
+ sign:'© 2026.12.22. 황성민.',ver:'버전 v6'};
+CREDIT.href=`mailto:${CREDIT.mail}?subject=${encodeURIComponent('[설교기록노트] 문의')}`;
 const PLATES=[['credit-main','footer.foot'],['credit-info','#v-contact']];
 const squash=v=>String(v||'').replace(/\s+/g,''),tx=e=>e?e.textContent.replace(/\s+/g,' ').trim():null;
 const alpha=c=>{c=String(c||'').trim();if(!c||c==='transparent')return 0;const m=c.match(/\/\s*([\d.]+)(%?)\s*\)$/)||c.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)(%?)\s*\)$/);if(!m)return 1;const v=parseFloat(m[1]);return m[2]?v/100:v};
@@ -2317,6 +2398,12 @@ const HOME=new URL(SITE),LOCAL=['localhost','127.0.0.1','[::1]'].includes(locati
 const away=()=>LOCAL?'':location.hostname!==HOME.hostname||!location.pathname.startsWith(HOME.pathname)?'copy':window.top!==window.self?'frame':'';
 
 /* ---------- start ---------- */
+/* Up to version 5 the app had another name. Whoever has records from then is told once, so that nobody deletes the app to get the new name. */
+const NAMEK='record-name';
+function paintName(){
+ try{if(memOnly||localStorage.getItem(NAMEK))return;if(!S.size&&!G.size)return localStorage.setItem(NAMEK,'1')}catch(_){return}
+ $('#nameBar').hidden=false;
+}
 async function boot(){
  const h=location.hash.slice(1),q=new URLSearchParams(location.search);
  if(/(^|&)state=/.test(h)||q.has('new'))history.replaceState(null,'',location.pathname);   // Google's answer and one-time starts don't stay in the address
@@ -2329,6 +2416,7 @@ async function boot(){
  }
  if(locked)return;
  loaded=true;renderAll();paintDraft();reload();paintClosed();if(closed)return;
+ paintName();
  if(view==='contact')renderUsage();if(view==='backup')openBackup();
  if(/(^|&)state=/.test(h))gBack(h).catch(()=>{});
  else if(q.has('new')&&!INAPP)compose(null);
